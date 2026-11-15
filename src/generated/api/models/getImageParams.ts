@@ -4,7 +4,8 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { GetImageSide } from "./getImageSide";
 
 export type GetImageParams = {
-  side?: string;
+  side?: GetImageSide;
 };

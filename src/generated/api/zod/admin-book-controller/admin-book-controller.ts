@@ -25,6 +25,8 @@ export const UpdateBookBody = zod.object({
     ),
   }),
   file: zod.instanceof(Blob).optional(),
+  back: zod.instanceof(Blob).optional(),
+  spine: zod.instanceof(Blob).optional(),
 });
 
 export const UpdateBookResponse = zod.object({
@@ -62,6 +64,8 @@ export const CreateBookBody = zod.object({
     ),
   }),
   file: zod.instanceof(Blob),
+  back: zod.instanceof(Blob).optional(),
+  spine: zod.instanceof(Blob).optional(),
 });
 
 export const CreateBookResponse = zod.object({

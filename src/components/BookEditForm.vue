@@ -6,33 +6,35 @@ import { computed, ref, watch } from "vue";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
-import { BarcodeSchema, BookSchema, type Book } from "@/utils/types";
+import { BarcodeSchema, BookSchema, type Book, type BookImages } from "@/utils/types";
 
 const book = defineModel<Book>("book", { required: true });
-const bookImage = defineModel<File>("bookImage");
+const bookImages = defineModel<BookImages>("bookImages", { required: true });
 
 defineProps<{ formId: string; isbnDisabled?: boolean; imageRequired?: boolean }>();
 defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
 
 const { sourceOptions } = storeToRefs(useSourcesStore());
 
-const imageLoadFailed = ref(false);
+const sides = [
+  { side: "front", label: "Cover" },
+  { side: "back", label: "Back" },
+  { side: "spine", label: "Spine" },
+] as const;
 
-const bookImageUrl = computed(() => {
-  if (bookImage.value) {
-    return createObjectUrl(bookImage.value);
-  }
+const failedSides = ref(new Set<string>());
 
-  if (imageLoadFailed.value || !book.value.isbn) {
-    return undefined;
-  }
-
-  return getBookImageUrl(book.value);
-});
+const imageUrl = (side: keyof BookImages) => {
+  const file = bookImages.value[side];
+  if (file) return createObjectUrl(file);
+  if (failedSides.value.has(side) || !book.value.isbn) return undefined;
+  return getBookImageUrl(book.value, side);
+};
 
 watch(
-  () => [book.value.isbn, bookImage.value],
-  () => (imageLoadFailed.value = false),
+  () => [book.value.isbn, bookImages.value],
+  () => failedSides.value.clear(),
+  { deep: true },
 );
 
 const removeBarcode = (index: number) => {
@@ -52,22 +54,27 @@ const addBarcode = () => {
     class="space-y-4"
     @submit="$emit('submit', $event)"
   >
-    <UFormField label="Cover" :required="imageRequired">
+    <UFormField
+      v-for="{ side, label } in sides"
+      :key="side"
+      :label="label"
+      :required="side === 'front' && imageRequired"
+    >
       <UFileUpload
         v-slot="{ open }"
-        v-model="bookImage"
+        v-model="bookImages[side]"
         accept="image/jpeg"
-        label="Drop cover image here"
+        :label="`Drop ${label.toLowerCase()} image here`"
         icon="i-lucide-image"
         class="h-50"
       >
-        <UCard v-if="bookImageUrl" :ui="{ body: 'sm:p-2 p-2 h-full' }" class="h-full">
+        <UCard v-if="imageUrl(side)" :ui="{ body: 'sm:p-2 p-2 h-full' }" class="h-full">
           <img
-            :src="bookImageUrl"
-            alt="Book Cover"
+            :src="imageUrl(side)"
+            :alt="`Book ${label}`"
             class="h-full w-full cursor-pointer object-contain"
             @click="open()"
-            @error="imageLoadFailed = true"
+            @error="failedSides.add(side)"
           />
         </UCard>
       </UFileUpload>

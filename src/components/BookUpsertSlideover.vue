@@ -9,7 +9,7 @@ import type { BookDTO } from "@/generated/api/models";
 import { useApiStatusStore } from "@/stores/apiStatus";
 import { catchPromiseError, showErrorToast, showSuccessToast } from "@/utils";
 import { cloneBook, createEmptyBook } from "@/utils/book";
-import { type Book } from "@/utils/types";
+import { type Book, type BookImages } from "@/utils/types";
 
 const props = defineProps<{ book?: Book }>();
 const emit = defineEmits<{ (e: "saved"): Promise<void> }>();
@@ -20,10 +20,10 @@ const { isOnline } = storeToRefs(useApiStatusStore());
 const formId = useId();
 const submitting = ref(false);
 const formBook = ref<Book>();
-const formBookImage = ref<File>();
+const formBookImages = ref<BookImages>({});
 
 const isEditMode = computed(() => !!props.book);
-const isSubmitDisabled = computed(() => !isEditMode.value && !formBookImage.value);
+const isSubmitDisabled = computed(() => !isEditMode.value && !formBookImages.value.front);
 const slideoverTitle = computed(() => (isEditMode.value ? "Edit Book" : "Add Book"));
 const submitSuccessMessage = computed(() =>
   isEditMode.value ? "Book updated successfully!" : "Book created successfully!",
@@ -34,14 +34,14 @@ const submitErrorMessage = computed(() =>
     : "An error occurred while creating the book.",
 );
 
-watch(formBook, () => (formBookImage.value = undefined));
+watch(formBook, () => (formBookImages.value = {}));
 
 const openForm = () => {
   formBook.value = props.book ? cloneBook(props.book) : createEmptyBook();
 };
 
 const onSubmit = (event: FormSubmitEvent<Book>) => {
-  if (!isEditMode.value && !formBookImage.value) {
+  if (!isEditMode.value && !formBookImages.value.front) {
     showErrorToast(toast, "Cover image is required when creating a book.");
     return;
   }
@@ -51,9 +51,10 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
 
   formData.append("book", new Blob([JSON.stringify(event.data)], { type: "application/json" }));
 
-  if (formBookImage.value) {
-    formData.append("file", formBookImage.value);
-  }
+  const { front, back, spine } = formBookImages.value;
+  if (front) formData.append("file", front);
+  if (back) formData.append("back", back);
+  if (spine) formData.append("spine", spine);
 
   const url = isEditMode.value ? getUpdateBookUrl(event.data.isbn) : getCreateBookUrl();
   const method = isEditMode.value ? "PUT" : "POST";
@@ -79,7 +80,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
       <BookEditForm
         v-if="formBook"
         v-model:book="formBook"
-        v-model:book-image="formBookImage"
+        v-model:book-images="formBookImages"
         :form-id="formId"
         :isbn-disabled="isEditMode"
         :image-required="!isEditMode"

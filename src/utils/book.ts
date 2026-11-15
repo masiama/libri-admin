@@ -1,8 +1,10 @@
 import { getGetImageUrl } from "@/generated/api/endpoints";
+import type { GetImageSide } from "@/generated/api/models";
 
 import type { Book } from "./types";
 
-export const getBookImageUrl = (book: Book) => getGetImageUrl(book.isbn);
+export const getBookImageUrl = (book: Book, side: GetImageSide) =>
+  getGetImageUrl(book.isbn, { side });
 
 export const cloneBook = (book: Book): Book => ({ ...book, authors: [...book.authors] });
 

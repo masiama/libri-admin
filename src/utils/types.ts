@@ -25,6 +25,7 @@ export const BookSchema = GetBookByIsbnResponse.extend({
   barcodes: z.array(BarcodeSchema).nonempty("At least one barcode is required"),
 }).strict();
 export type Book = z.infer<typeof BookSchema>;
+export type BookImages = Partial<Record<"front" | "back" | "spine", File>>;
 
 export const CrawlJobSchema = ListCrawlJobsResponse.shape.content.element
   .extend({

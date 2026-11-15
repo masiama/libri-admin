@@ -23,6 +23,12 @@ export const updateBook = async (
   if (updateBookBody?.file !== undefined) {
     formData.append(`file`, updateBookBody.file);
   }
+  if (updateBookBody?.back !== undefined) {
+    formData.append(`back`, updateBookBody.back);
+  }
+  if (updateBookBody?.spine !== undefined) {
+    formData.append(`spine`, updateBookBody.spine);
+  }
 
   return customFetch<BookDTO>(getUpdateBookUrl(isbn), {
     ...options,
@@ -59,6 +65,12 @@ export const createBook = async (
   }
   if (createBookBody?.file !== undefined) {
     formData.append(`file`, createBookBody.file);
+  }
+  if (createBookBody?.back !== undefined) {
+    formData.append(`back`, createBookBody.back);
+  }
+  if (createBookBody?.spine !== undefined) {
+    formData.append(`spine`, createBookBody.spine);
   }
 
   return customFetch<BookDTO>(getCreateBookUrl(), {

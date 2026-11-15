@@ -1,6 +1,12 @@
 import * as Sentry from "@sentry/vue";
 
-export const createObjectUrl = (file: File) => URL.createObjectURL(file);
+const objectUrls = new WeakMap<File, string>();
+
+export const createObjectUrl = (file: File) => {
+  let url = objectUrls.get(file);
+  if (!url) objectUrls.set(file, (url = URL.createObjectURL(file)));
+  return url;
+};
 
 export const showErrorToast = (toast: ReturnType<typeof useToast>, description: string) =>
   toast.add({ title: "Error", description, color: "error", icon: "i-lucide-triangle-alert" });

@@ -13,7 +13,7 @@ export const GetImageParams = zod.object({
 export const getImageQuerySideDefault = `front`;
 
 export const GetImageQueryParams = zod.object({
-  side: zod.string().default(getImageQuerySideDefault),
+  side: zod.enum(["front", "back", "spine"]).default(getImageQuerySideDefault),
 });
 
 export const GetImageResponse = zod.unknown();
