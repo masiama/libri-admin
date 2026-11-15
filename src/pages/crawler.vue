@@ -23,7 +23,8 @@ const CRAWLERS_START_ERROR_MESSAGE = "Failed to start crawlers.";
 
 const now = useNow();
 const toast = useToast();
-const { isOnline } = storeToRefs(useApiStatusStore());
+const { isOnline, crawlerStatus } = storeToRefs(useApiStatusStore());
+const isCrawlerOnline = computed(() => isOnline.value && crawlerStatus.value === "online");
 const { enabledSourceOptions } = storeToRefs(useSourcesStore());
 
 const selectedSources = ref<string[]>([]);
@@ -169,7 +170,7 @@ const expandRow = (_: Event, row: Row<CrawlJob>) =>
         icon="i-lucide-play"
         :label="`Start source${selectedSources.length > 1 ? 's' : ''}`"
         class="rounded-full"
-        :disabled="!isOnline || !selectedSources.length"
+        :disabled="!isCrawlerOnline || !selectedSources.length"
         @click="startSelected"
         loading-auto
       />
@@ -180,7 +181,7 @@ const expandRow = (_: Event, row: Row<CrawlJob>) =>
         icon="i-lucide-layers"
         label="Start all"
         class="rounded-full"
-        :disabled="!isOnline"
+        :disabled="!isCrawlerOnline"
         @click="startAll"
         loading-auto
       />
