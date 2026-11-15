@@ -28,6 +28,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SortableColumnHeader: typeof import('./src/components/SortableColumnHeader.vue')['default']
+    UAlert: typeof import('./node_modules/.pnpm/@nuxt+ui@4.12.0_95587c143a73db62220d6415b32f9e3a/node_modules/@nuxt/ui/dist/runtime/components/Alert.vue')['default']
     UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.12.0_95587c143a73db62220d6415b32f9e3a/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
     UAvatar: typeof import('./node_modules/.pnpm/@nuxt+ui@4.12.0_95587c143a73db62220d6415b32f9e3a/node_modules/@nuxt/ui/dist/runtime/components/Avatar.vue')['default']
     UBadge: typeof import('./node_modules/.pnpm/@nuxt+ui@4.12.0_95587c143a73db62220d6415b32f9e3a/node_modules/@nuxt/ui/dist/runtime/components/Badge.vue')['default']

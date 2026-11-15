@@ -1,5 +1,5 @@
 import "./assets/main.css";
-import { clerkPlugin, useAuth } from "@clerk/vue";
+import { clerkPlugin, useAuth, useClerk, useUser } from "@clerk/vue";
 import ui from "@nuxt/ui/vue-plugin";
 import * as Sentry from "@sentry/vue";
 import { until } from "@vueuse/core";
@@ -9,6 +9,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import { routes } from "vue-router/auto-routes";
 
 import App from "./App.vue";
+import { getRole } from "./composables/useIsAdmin.ts";
 import { env } from "./config.ts";
 
 const PUBLISHABLE_KEY = env.clerkPublishableKey;
@@ -22,17 +23,28 @@ const router = createRouter({
   routes,
 });
 
+const ADMIN_ONLY_PATHS = ["/crawler", "/purgatory"];
+
 router.beforeEach(async (to, _from) => {
   const { isSignedIn, isLoaded } = useAuth();
+  const { user, isLoaded: userLoaded } = useUser();
+  const clerk = useClerk();
   await until(isLoaded).toBe(true);
 
-  if (!isSignedIn.value && to.path !== "/login") {
-    return { path: "/login", query: { redirect: to.fullPath } };
+  if (!isSignedIn.value) {
+    return to.path === "/login" ? undefined : { path: "/login", query: { redirect: to.fullPath } };
   }
 
-  if (isSignedIn.value && to.path === "/login") {
-    return { path: "/" };
+  await until(userLoaded).toBe(true);
+  const role = getRole(user.value);
+
+  if (!role) {
+    await clerk.value?.signOut();
+    return { path: "/login", query: { denied: "1" } };
   }
+
+  if (to.path === "/login") return { path: "/" };
+  if (role !== "admin" && ADMIN_ONLY_PATHS.includes(to.path)) return { path: "/" };
 });
 
 const app = createApp(App);

@@ -34,7 +34,7 @@ Available variables:
 
 ```bash
 VITE_CLERK_PUBLISHABLE_KEY=pk_***
-VITE_CLERK_JWT_TEMPLATE=jwt-admin
+VITE_CLERK_JWT_TEMPLATE=libri-api
 VITE_API_BASE=http://localhost:8080
 VITE_SENTRY_DSN=https://****@****.ingest.de.sentry.io/****
 SENTRY_AUTH_TOKEN=sntrys_****
@@ -70,12 +70,13 @@ To access admin endpoints successfully:
 
 - the API must trust your Clerk JWKS URL
 - the JWT template used by the admin must match the one expected by the API
-- the signed-in user must have `is_admin: true`
+- the signed-in user must have `role` set to `admin` (full access) or `editor`
+  (books only)
 
 Example Clerk public metadata:
 
 ```json
 {
-  "is_admin": true
+  "role": "admin"
 }
 ```

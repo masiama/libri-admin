@@ -6,6 +6,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 
 import Logo from "@/assets/logo.svg?component";
+import { useIsAdmin } from "@/composables/useIsAdmin";
 import { useApiStatusStore } from "@/stores/apiStatus";
 
 const { isSignedIn } = useAuth();
@@ -18,10 +19,16 @@ const statusColor = {
   checking: "bg-warning",
 } as const;
 
+const isAdmin = useIsAdmin();
+
 const items = computed<NavigationMenuItem[]>(() => [
   { label: "Books", to: "/", active: route.path === "/" },
-  { label: "Crawler", to: "/crawler", active: route.path === "/crawler" },
-  { label: "Purgatory", to: "/purgatory", active: route.path === "/purgatory" },
+  ...(isAdmin.value
+    ? [
+        { label: "Crawler", to: "/crawler", active: route.path === "/crawler" },
+        { label: "Purgatory", to: "/purgatory", active: route.path === "/purgatory" },
+      ]
+    : []),
 ]);
 </script>
 
