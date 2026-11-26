@@ -10,6 +10,7 @@ export const listCrawlJobsQueryPageDefault = 0;
 export const listCrawlJobsQueryPageMin = 0;
 
 export const listCrawlJobsQuerySizeDefault = 10;
+export const listCrawlJobsQuerySizeMin = 1;
 
 export const listCrawlJobsQuerySortDefault = [`startedAt,DESC`];
 
@@ -21,7 +22,7 @@ export const ListCrawlJobsQueryParams = zod.object({
     .describe("Zero-based page index (0..N)"),
   size: zod
     .int()
-    .min(1)
+    .min(listCrawlJobsQuerySizeMin)
     .default(listCrawlJobsQuerySizeDefault)
     .describe("The size of the page to be returned"),
   sort: zod
@@ -75,6 +76,7 @@ export const listCrawlJobErrorsQueryPageDefault = 0;
 export const listCrawlJobErrorsQueryPageMin = 0;
 
 export const listCrawlJobErrorsQuerySizeDefault = 20;
+export const listCrawlJobErrorsQuerySizeMin = 1;
 
 export const ListCrawlJobErrorsQueryParams = zod.object({
   page: zod
@@ -84,7 +86,7 @@ export const ListCrawlJobErrorsQueryParams = zod.object({
     .describe("Zero-based page index (0..N)"),
   size: zod
     .int()
-    .min(1)
+    .min(listCrawlJobErrorsQuerySizeMin)
     .default(listCrawlJobErrorsQuerySizeDefault)
     .describe("The size of the page to be returned"),
   sort: zod

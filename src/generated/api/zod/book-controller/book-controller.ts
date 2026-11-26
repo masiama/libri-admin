@@ -10,6 +10,7 @@ export const listBooksQueryPageDefault = 0;
 export const listBooksQueryPageMin = 0;
 
 export const listBooksQuerySizeDefault = 20;
+export const listBooksQuerySizeMin = 1;
 
 export const ListBooksQueryParams = zod.object({
   filter: zod.string().optional(),
@@ -20,7 +21,7 @@ export const ListBooksQueryParams = zod.object({
     .describe("Zero-based page index (0..N)"),
   size: zod
     .int()
-    .min(1)
+    .min(listBooksQuerySizeMin)
     .default(listBooksQuerySizeDefault)
     .describe("The size of the page to be returned"),
   sort: zod

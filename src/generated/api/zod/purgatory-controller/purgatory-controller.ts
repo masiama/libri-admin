@@ -28,6 +28,7 @@ export const listPurgatoryBooksQueryPageDefault = 0;
 export const listPurgatoryBooksQueryPageMin = 0;
 
 export const listPurgatoryBooksQuerySizeDefault = 20;
+export const listPurgatoryBooksQuerySizeMin = 1;
 
 export const ListPurgatoryBooksQueryParams = zod.object({
   filter: zod.string().optional(),
@@ -38,7 +39,7 @@ export const ListPurgatoryBooksQueryParams = zod.object({
     .describe("Zero-based page index (0..N)"),
   size: zod
     .int()
-    .min(1)
+    .min(listPurgatoryBooksQuerySizeMin)
     .default(listPurgatoryBooksQuerySizeDefault)
     .describe("The size of the page to be returned"),
   sort: zod

@@ -7,6 +7,41 @@ import { customFetch } from "../../../../api/mutator";
  */
 import type { BookBatchDeleteRequest, BookDTO, CreateBookBody, UpdateBookBody } from "../../models";
 
+const getHeaders = (
+  ...sources: (
+    | RequestInit["headers"]
+    | Record<string, string | number | boolean | bigint | readonly string[] | undefined>
+  )[]
+) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries =
+      source instanceof Headers
+        ? source.entries()
+        : Symbol.iterator in source
+          ? Array.from(
+              source as Iterable<Iterable<string>>,
+              (entry) => Array.from(entry) as [string, string],
+            )
+          : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(
+              source,
+            );
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase()))
+        layer.push([name, typeof value === "object" ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<
+    RequestInit["headers"],
+    Record<string, unknown>
+  >;
+};
+
 export const getUpdateBookUrl = (isbn: string) => {
   return `/api/v1/admin/books/${isbn}`;
 };
@@ -16,25 +51,36 @@ export const updateBook = async (
   updateBookBody?: UpdateBookBody,
   options?: Parameters<typeof customFetch>[1],
 ): Promise<BookDTO> => {
-  const formData = new FormData();
-  if (updateBookBody?.book !== undefined) {
-    formData.append(`book`, JSON.stringify(updateBookBody.book));
-  }
-  if (updateBookBody?.file !== undefined) {
-    formData.append(`file`, updateBookBody.file);
-  }
-  if (updateBookBody?.back !== undefined) {
-    formData.append(`back`, updateBookBody.back);
-  }
-  if (updateBookBody?.spine !== undefined) {
-    formData.append(`spine`, updateBookBody.spine);
-  }
+  const formData =
+    updateBookBody === undefined
+      ? undefined
+      : (() => {
+          const formData = new FormData();
+          if (updateBookBody?.book !== undefined) {
+            formData.append(`book`, JSON.stringify(updateBookBody.book));
+          }
+          if (updateBookBody?.file !== undefined) {
+            formData.append(`file`, updateBookBody.file);
+          }
+          if (updateBookBody?.back !== undefined) {
+            formData.append(`back`, updateBookBody.back);
+          }
+          if (updateBookBody?.spine !== undefined) {
+            formData.append(`spine`, updateBookBody.spine);
+          }
+          return formData;
+        })();
 
-  return customFetch<BookDTO>(getUpdateBookUrl(isbn), {
+  const requestInit: { body?: unknown } & NonNullable<Parameters<typeof customFetch>[1]> = {
     ...options,
     method: "PUT",
-    body: formData,
-  });
+  };
+  if (formData === undefined) {
+    delete requestInit.body;
+  } else {
+    requestInit.body = formData;
+  }
+  return customFetch<BookDTO>(getUpdateBookUrl(isbn), requestInit);
 };
 
 export const getDeleteBookUrl = (isbn: string) => {
@@ -59,25 +105,36 @@ export const createBook = async (
   createBookBody?: CreateBookBody,
   options?: Parameters<typeof customFetch>[1],
 ): Promise<BookDTO> => {
-  const formData = new FormData();
-  if (createBookBody?.book !== undefined) {
-    formData.append(`book`, JSON.stringify(createBookBody.book));
-  }
-  if (createBookBody?.file !== undefined) {
-    formData.append(`file`, createBookBody.file);
-  }
-  if (createBookBody?.back !== undefined) {
-    formData.append(`back`, createBookBody.back);
-  }
-  if (createBookBody?.spine !== undefined) {
-    formData.append(`spine`, createBookBody.spine);
-  }
+  const formData =
+    createBookBody === undefined
+      ? undefined
+      : (() => {
+          const formData = new FormData();
+          if (createBookBody?.book !== undefined) {
+            formData.append(`book`, JSON.stringify(createBookBody.book));
+          }
+          if (createBookBody?.file !== undefined) {
+            formData.append(`file`, createBookBody.file);
+          }
+          if (createBookBody?.back !== undefined) {
+            formData.append(`back`, createBookBody.back);
+          }
+          if (createBookBody?.spine !== undefined) {
+            formData.append(`spine`, createBookBody.spine);
+          }
+          return formData;
+        })();
 
-  return customFetch<BookDTO>(getCreateBookUrl(), {
+  const requestInit: { body?: unknown } & NonNullable<Parameters<typeof customFetch>[1]> = {
     ...options,
     method: "POST",
-    body: formData,
-  });
+  };
+  if (formData === undefined) {
+    delete requestInit.body;
+  } else {
+    requestInit.body = formData;
+  }
+  return customFetch<BookDTO>(getCreateBookUrl(), requestInit);
 };
 
 export const getDeleteBooksBulkUrl = () => {
@@ -88,29 +145,10 @@ export const deleteBooksBulk = async (
   bookBatchDeleteRequest: BookBatchDeleteRequest,
   options?: Parameters<typeof customFetch>[1],
 ): Promise<void> => {
-  const getHeaders = (
-    h?: NonNullable<RequestInit["headers"]>,
-  ): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(
-          h as Iterable<Iterable<string>>,
-          (entry) => Array.from(entry) as [string, string],
-        ),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
   return customFetch<void>(getDeleteBooksBulkUrl(), {
     ...options,
     method: "DELETE",
-    headers: { "Content-Type": "application/json", ...getHeaders(options?.headers) },
+    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
     body: JSON.stringify(bookBatchDeleteRequest),
   });
 };
