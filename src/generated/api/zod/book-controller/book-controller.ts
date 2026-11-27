@@ -14,6 +14,7 @@ export const listBooksQuerySizeMin = 1;
 
 export const ListBooksQueryParams = zod.object({
   filter: zod.string().optional(),
+  source: zod.string().optional(),
   page: zod
     .int()
     .min(listBooksQueryPageMin)

@@ -23,6 +23,7 @@ import {
 type Options = {
   sorting?: Ref<SortingState>;
   filter?: Ref<string>;
+  source?: Ref<string | undefined>;
   size?: number;
 };
 
@@ -57,6 +58,7 @@ export const usePagination = <T, P extends PageParams<T>>(
       size: options.size ?? 20,
       sort: options.sorting?.value.map((sort) => `${sort.id},${sort.desc ? "desc" : "asc"}`),
       filter: options.filter?.value || undefined,
+      source: options.source?.value || undefined,
     } as P;
 
     return getUrl(params);

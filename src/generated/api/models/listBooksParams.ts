@@ -7,6 +7,7 @@
 
 export type ListBooksParams = {
   filter?: string;
+  source?: string;
   /**
    * Zero-based page index (0..N)
    * @minimum 0

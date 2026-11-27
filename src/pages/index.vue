@@ -4,10 +4,10 @@ import * as Sentry from "@sentry/vue";
 import type { SortingState } from "@tanstack/table-core";
 import { refDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { computed, ref, useTemplateRef, watch } from "vue";
+import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 
 import { usePagination } from "@/composables/usePagination";
-import { deleteBooksBulk, getListBooksUrl } from "@/generated/api/endpoints";
+import { deleteBooksBulk, getListBooksUrl, listSources } from "@/generated/api/endpoints";
 import { useApiStatusStore } from "@/stores/apiStatus";
 import { showErrorToast } from "@/utils";
 import { BookSchema, type Book } from "@/utils/types";
@@ -19,6 +19,23 @@ const search = ref("");
 const debouncedFilter = refDebounced(search, 300);
 const filterRef = useTemplateRef("filter");
 
+const ALL_SOURCES = "all";
+const selectedSource = ref(ALL_SOURCES);
+const sourceFilter = computed(() =>
+  selectedSource.value === ALL_SOURCES ? undefined : selectedSource.value,
+);
+const sourceItems = ref([{ label: "All sources", value: ALL_SOURCES }]);
+
+onMounted(async () => {
+  try {
+    const sources = await listSources();
+    sourceItems.value.push(...sources.map(({ name }) => ({ label: name, value: name })));
+  } catch (error) {
+    showErrorToast(toast, "An error occurred while fetching sources.");
+    Sentry.captureException(error, { tags: { context: "fetchSources" } });
+  }
+});
+
 const sorting = ref<SortingState>([]);
 const selectedBookIsbns = ref<string[]>([]);
 
@@ -28,7 +45,13 @@ const {
   isFetching,
   error: booksError,
   execute: refetchBooks,
-} = usePagination(getListBooksUrl, BookSchema, { filter: debouncedFilter, sorting });
+} = usePagination(getListBooksUrl, BookSchema, {
+  filter: debouncedFilter,
+  source: sourceFilter,
+  sorting,
+});
+
+watch(sourceFilter, () => (page.value = 1));
 
 watch(booksError, (error) => {
   if (error && error.name !== "AbortError") {
@@ -109,6 +132,8 @@ const columns: TableColumn<Book>[] = [
         :on-delete="(isbns) => deleteBooksBulk({ isbns })"
         @deleted="refetchBooksAndClearSelection"
       />
+
+      <USelect v-model="selectedSource" :items="sourceItems" class="w-40" :disabled="!isOnline" />
 
       <UInput
         ref="filter"
