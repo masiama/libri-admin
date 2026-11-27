@@ -4,7 +4,7 @@ import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 
 import { useSourcesStore } from "@/stores/sources";
-import { createObjectUrl } from "@/utils";
+import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
 import { BarcodeSchema, BookSchema, type Book, type BookImages } from "@/utils/types";
 
@@ -21,6 +21,49 @@ const sides = [
   { side: "back", label: "Back" },
   { side: "spine", label: "Spine" },
 ] as const;
+
+const toast = useToast();
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"];
+
+// UFileUpload has no drop zone under the preview and refuses Firefox's file-less URL drags, so take those here.
+const allowDrag = (event: DragEvent) => {
+  const dt = event.dataTransfer!;
+  const hasFiles = dt.types.includes("Files");
+  if (!hasFiles && !dt.types.includes("text/uri-list")) return false;
+  if (hasFiles && (event.target as Element).closest("[data-slot=base]")) return false;
+  event.preventDefault();
+  event.stopPropagation();
+  dt.dropEffect = "copy";
+  return true;
+};
+
+const dropImage = async (side: keyof BookImages, event: DragEvent) => {
+  if (!allowDrag(event) || !event.dataTransfer) return;
+  try {
+    const dropped = event.dataTransfer.files[0];
+    if (dropped) {
+      if (!ACCEPTED_TYPES.includes(dropped.type)) throw new Error(dropped.type || "unknown type");
+      bookImages.value[side] = dropped;
+      return;
+    }
+    const url = event.dataTransfer.getData("URL");
+    if (!url) return;
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { Accept: ACCEPTED_TYPES.join(",") } });
+    } catch {
+      throw new Error("the site blocks downloads. Save the image and drop the file instead");
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    if (!ACCEPTED_TYPES.includes(blob.type)) throw new Error(blob.type || "unknown type");
+    bookImages.value[side] = new File([blob], url.split("?")[0]?.split("/").pop() || "image", {
+      type: blob.type,
+    });
+  } catch (e) {
+    showErrorToast(toast, `Could not load dropped image: ${(e as Error).message}`);
+  }
+};
 
 const failedSides = ref(new Set<string>());
 
@@ -60,24 +103,30 @@ const addBarcode = () => {
       :label="label"
       :required="side === 'front' && imageRequired"
     >
-      <UFileUpload
-        v-slot="{ open }"
-        v-model="bookImages[side]"
-        accept="image/jpeg,image/avif"
-        :label="`Drop ${label.toLowerCase()} image here`"
-        icon="i-lucide-image"
-        class="h-50"
+      <div
+        @dragenter.capture="allowDrag"
+        @dragover.capture="allowDrag"
+        @drop.capture="dropImage(side, $event)"
       >
-        <UCard v-if="imageUrl(side)" :ui="{ body: 'sm:p-2 p-2 h-full' }" class="h-full">
-          <img
-            :src="imageUrl(side)"
-            :alt="`Book ${label}`"
-            class="h-full w-full cursor-pointer object-contain"
-            @click="open()"
-            @error="failedSides.add(side)"
-          />
-        </UCard>
-      </UFileUpload>
+        <UFileUpload
+          v-slot="{ open }"
+          v-model="bookImages[side]"
+          :accept="ACCEPTED_TYPES.join(',')"
+          :label="`Drop ${label.toLowerCase()} image here`"
+          icon="i-lucide-image"
+          class="h-50"
+        >
+          <UCard v-if="imageUrl(side)" :ui="{ body: 'sm:p-2 p-2 h-full' }" class="h-full">
+            <img
+              :src="imageUrl(side)"
+              :alt="`Book ${label}`"
+              class="h-full w-full cursor-pointer object-contain"
+              @click="open()"
+              @error="failedSides.add(side)"
+            />
+          </UCard>
+        </UFileUpload>
+      </div>
     </UFormField>
 
     <UFormField label="ISBN" name="isbn" required>
