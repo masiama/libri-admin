@@ -63,7 +63,7 @@ const addBarcode = () => {
       <UFileUpload
         v-slot="{ open }"
         v-model="bookImages[side]"
-        accept="image/jpeg"
+        accept="image/jpeg,image/avif"
         :label="`Drop ${label.toLowerCase()} image here`"
         icon="i-lucide-image"
         class="h-50"
