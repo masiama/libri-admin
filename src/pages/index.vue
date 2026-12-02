@@ -53,8 +53,6 @@ const {
   scrollEl: tableRef,
 });
 
-watch(sourceFilter, () => (page.value = 1));
-
 watch(booksError, (error) => {
   if (error && error.name !== "AbortError") {
     showErrorToast(toast, "An error occurred while fetching books.");

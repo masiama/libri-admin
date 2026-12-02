@@ -53,17 +53,16 @@ export const usePagination = <T, P extends PageParams<T>>(
 ) => {
   const page = ref(1);
 
-  const url = computed(() => {
-    const params = {
-      page: page.value - 1,
-      size: options.size ?? 20,
-      sort: options.sorting?.value.map((sort) => `${sort.id},${sort.desc ? "desc" : "asc"}`),
-      filter: options.filter?.value || undefined,
-      source: options.source?.value || undefined,
-    } as P;
+  const query = computed(() => ({
+    size: options.size ?? 20,
+    sort: options.sorting?.value.map((sort) => `${sort.id},${sort.desc ? "desc" : "asc"}`),
+    filter: options.filter?.value || undefined,
+    source: options.source?.value || undefined,
+  }));
 
-    return getUrl(params);
-  });
+  watch(query, () => (page.value = 1), { flush: "sync" });
+
+  const url = computed(() => getUrl({ ...query.value, page: page.value - 1 } as P));
 
   const { getToken, isLoaded, isSignedIn } = useAuth();
 
