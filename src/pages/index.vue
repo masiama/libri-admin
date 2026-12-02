@@ -110,6 +110,7 @@ const columns: TableColumn<Book>[] = [
   { accessorKey: "isbn", header: "ISBN", meta: { class: { th: "w-36", td: "font-mono" } } },
   { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
+  { accessorKey: "authors", header: "Authors", meta: { class: { td: "truncate" } } },
   { id: "actions", meta: { class: { th: "w-46" } } },
 ];
 </script>
@@ -198,6 +199,10 @@ const columns: TableColumn<Book>[] = [
 
       <template #sourceName-cell="{ row }">
         <UBadge variant="subtle" color="neutral">{{ row.getValue("sourceName") }}</UBadge>
+      </template>
+
+      <template #authors-cell="{ row }">
+        {{ row.original.authors.join(", ") }}
       </template>
 
       <template #actions-cell="{ row }">
