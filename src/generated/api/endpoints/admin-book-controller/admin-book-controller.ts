@@ -5,7 +5,13 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { BookBatchDeleteRequest, BookDTO, CreateBookBody, UpdateBookBody } from "../../models";
+import type {
+  BookBatchDeleteRequest,
+  BookDTO,
+  BookVerifiedRequest,
+  CreateBookBody,
+  UpdateBookBody,
+} from "../../models";
 
 const getHeaders = (
   ...sources: (
@@ -135,6 +141,23 @@ export const createBook = async (
     requestInit.body = formData;
   }
   return customFetch<BookDTO>(getCreateBookUrl(), requestInit);
+};
+
+export const getSetBookVerifiedUrl = (isbn: string) => {
+  return `/api/v1/admin/books/${isbn}/verified`;
+};
+
+export const setBookVerified = async (
+  isbn: string,
+  bookVerifiedRequest: BookVerifiedRequest,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<BookDTO> => {
+  return customFetch<BookDTO>(getSetBookVerifiedUrl(isbn), {
+    ...options,
+    method: "PATCH",
+    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
+    body: JSON.stringify(bookVerifiedRequest),
+  });
 };
 
 export const getDeleteBooksBulkUrl = () => {

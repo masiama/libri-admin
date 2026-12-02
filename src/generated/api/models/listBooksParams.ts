@@ -8,6 +8,7 @@
 export type ListBooksParams = {
   filter?: string;
   source?: string;
+  verified?: boolean;
   /**
    * Zero-based page index (0..N)
    * @minimum 0

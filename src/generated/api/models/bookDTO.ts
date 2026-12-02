@@ -13,4 +13,6 @@ export interface BookDTO {
   url: string;
   sourceName: string;
   barcodes: BarcodeDTO[];
+  /** @nullable */
+  verified: boolean | null;
 }

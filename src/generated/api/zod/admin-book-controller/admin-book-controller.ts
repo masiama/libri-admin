@@ -23,6 +23,7 @@ export const UpdateBookBody = zod.object({
         type: zod.string(),
       }),
     ),
+    verified: zod.boolean().nullable(),
   }),
   file: zod.instanceof(Blob).optional(),
   back: zod.instanceof(Blob).optional(),
@@ -41,6 +42,7 @@ export const UpdateBookResponse = zod.object({
       type: zod.string(),
     }),
   ),
+  verified: zod.boolean().nullable(),
 });
 
 export const DeleteBookParams = zod.object({
@@ -62,6 +64,7 @@ export const CreateBookBody = zod.object({
         type: zod.string(),
       }),
     ),
+    verified: zod.boolean().nullable(),
   }),
   file: zod.instanceof(Blob),
   back: zod.instanceof(Blob).optional(),
@@ -80,6 +83,30 @@ export const CreateBookResponse = zod.object({
       type: zod.string(),
     }),
   ),
+  verified: zod.boolean().nullable(),
+});
+
+export const SetBookVerifiedParams = zod.object({
+  isbn: zod.string(),
+});
+
+export const SetBookVerifiedBody = zod.object({
+  verified: zod.boolean(),
+});
+
+export const SetBookVerifiedResponse = zod.object({
+  isbn: zod.string(),
+  title: zod.string(),
+  authors: zod.array(zod.string()),
+  url: zod.string(),
+  sourceName: zod.string(),
+  barcodes: zod.array(
+    zod.object({
+      value: zod.string(),
+      type: zod.string(),
+    }),
+  ),
+  verified: zod.boolean().nullable(),
 });
 
 export const DeleteBooksBulkBody = zod.object({

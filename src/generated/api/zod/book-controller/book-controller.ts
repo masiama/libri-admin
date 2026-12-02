@@ -15,6 +15,7 @@ export const listBooksQuerySizeMin = 1;
 export const ListBooksQueryParams = zod.object({
   filter: zod.string().optional(),
   source: zod.string().optional(),
+  verified: zod.boolean().optional(),
   page: zod
     .int()
     .min(listBooksQueryPageMin)
@@ -47,6 +48,7 @@ export const ListBooksResponse = zod.object({
           type: zod.string(),
         }),
       ),
+      verified: zod.boolean().nullable(),
     }),
   ),
   page: zod.object({
@@ -73,4 +75,5 @@ export const GetBookByIsbnResponse = zod.object({
       type: zod.string(),
     }),
   ),
+  verified: zod.boolean().nullable(),
 });
