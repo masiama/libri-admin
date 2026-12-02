@@ -86,29 +86,6 @@ export const CreateBookResponse = zod.object({
   verified: zod.boolean().nullable(),
 });
 
-export const SetBookVerifiedParams = zod.object({
-  isbn: zod.string(),
-});
-
-export const SetBookVerifiedBody = zod.object({
-  verified: zod.boolean(),
-});
-
-export const SetBookVerifiedResponse = zod.object({
-  isbn: zod.string(),
-  title: zod.string(),
-  authors: zod.array(zod.string()),
-  url: zod.string(),
-  sourceName: zod.string(),
-  barcodes: zod.array(
-    zod.object({
-      value: zod.string(),
-      type: zod.string(),
-    }),
-  ),
-  verified: zod.boolean().nullable(),
-});
-
 export const listAuthorSuggestionsQueryQDefault = ``;
 export const listAuthorSuggestionsQueryLimitDefault = 10;
 

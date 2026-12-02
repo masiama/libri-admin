@@ -9,7 +9,6 @@ import type {
   AuthorSuggestionDTO,
   BookBatchDeleteRequest,
   BookDTO,
-  BookVerifiedRequest,
   CreateBookBody,
   ListAuthorSuggestionsParams,
   UpdateBookBody,
@@ -143,23 +142,6 @@ export const createBook = async (
     requestInit.body = formData;
   }
   return customFetch<BookDTO>(getCreateBookUrl(), requestInit);
-};
-
-export const getSetBookVerifiedUrl = (isbn: string) => {
-  return `/api/v1/admin/books/${isbn}/verified`;
-};
-
-export const setBookVerified = async (
-  isbn: string,
-  bookVerifiedRequest: BookVerifiedRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<BookDTO> => {
-  return customFetch<BookDTO>(getSetBookVerifiedUrl(isbn), {
-    ...options,
-    method: "PATCH",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(bookVerifiedRequest),
-  });
 };
 
 export const getListAuthorSuggestionsUrl = (params?: ListAuthorSuggestionsParams) => {

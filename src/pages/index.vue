@@ -111,7 +111,8 @@ const columns: TableColumn<Book>[] = [
   { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
   { accessorKey: "authors", header: "Authors", meta: { class: { td: "truncate" } } },
-  { id: "actions", meta: { class: { th: "w-46" } } },
+  { accessorKey: "verified", header: "Verified", meta: { class: { th: "w-44" } } },
+  { id: "actions", meta: { class: { th: "w-40" } } },
 ];
 </script>
 
@@ -203,6 +204,17 @@ const columns: TableColumn<Book>[] = [
 
       <template #authors-cell="{ row }">
         {{ row.original.authors.join(", ") }}
+      </template>
+
+      <template #verified-cell="{ row }">
+        <UBadge
+          v-if="row.original.verified"
+          color="success"
+          variant="subtle"
+          icon="i-lucide-check"
+          label="Verified"
+        />
+        <UBadge v-else color="error" variant="subtle" icon="i-lucide-x" label="Not verified" />
       </template>
 
       <template #actions-cell="{ row }">

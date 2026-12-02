@@ -9,7 +9,6 @@ export * from "./authorSuggestionDTO";
 export * from "./barcodeDTO";
 export * from "./bookBatchDeleteRequest";
 export * from "./bookDTO";
-export * from "./bookVerifiedRequest";
 export * from "./crawlerStatus";
 export * from "./crawlerStatusStatus";
 export * from "./crawlJobDTO";
