@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { formatDate } from "@vueuse/core";
+import { useTemplateRef } from "vue";
 
 import { usePagination } from "@/composables/usePagination";
 import { getListCrawlJobErrorsUrl } from "@/generated/api/endpoints";
@@ -7,9 +8,12 @@ import { CrawlJobErrorSchema, type CrawlJob } from "@/utils/types";
 
 const props = defineProps<{ jobId: CrawlJob["id"] }>();
 
+const tableRef = useTemplateRef<{ $el: HTMLElement }>("table");
+
 const { page, data, isFetching } = usePagination(
   (params) => getListCrawlJobErrorsUrl(props.jobId, params),
   CrawlJobErrorSchema,
+  { scrollEl: tableRef },
 );
 
 const columns = [
@@ -37,6 +41,7 @@ defineExpose({ page, data });
 
 <template>
   <UTable
+    ref="table"
     :data="data?.content ?? []"
     :columns="columns"
     :loading="isFetching"

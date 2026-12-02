@@ -18,6 +18,7 @@ const { isOnline } = storeToRefs(useApiStatusStore());
 const search = ref("");
 const debouncedFilter = refDebounced(search, 300);
 const filterRef = useTemplateRef("filter");
+const tableRef = useTemplateRef<{ $el: HTMLElement }>("table");
 
 const sorting = ref<SortingState>([]);
 const selectedBookIds = ref<number[]>([]);
@@ -33,6 +34,7 @@ const {
 } = usePagination(getListPurgatoryBooksUrl, PurgatoryBookSchema, {
   filter: debouncedFilter,
   sorting,
+  scrollEl: tableRef,
 });
 
 watch(booksError, (error) => {
@@ -130,6 +132,7 @@ const resetIsbn = (book: PurgatoryBook) => {
     </template>
 
     <UTable
+      ref="table"
       sticky
       :data="data?.content ?? []"
       :columns="columns"

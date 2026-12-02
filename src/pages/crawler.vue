@@ -4,7 +4,7 @@ import * as Sentry from "@sentry/vue";
 import { type Row, type SortingState } from "@tanstack/table-core";
 import { formatDate, useNow, useWakeLock } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { computed, onUnmounted, reactive, ref, watch } from "vue";
+import { computed, onUnmounted, reactive, ref, useTemplateRef, watch } from "vue";
 
 import { useCrawlJobEvents } from "@/composables/useCrawlJobEvents";
 import { usePagination } from "@/composables/usePagination";
@@ -70,6 +70,7 @@ const syncWakeLock = () => {
 };
 
 const sorting = ref<SortingState>([{ id: "id", desc: true }]);
+const tableRef = useTemplateRef<{ $el: HTMLElement }>("table");
 
 const {
   page,
@@ -77,7 +78,10 @@ const {
   isFetching,
   error: historyError,
   execute: refetchHistory,
-} = usePagination(getListCrawlJobsUrl, CrawlJobSchema, { sorting });
+} = usePagination(getListCrawlJobsUrl, CrawlJobSchema, {
+  sorting,
+  scrollEl: tableRef,
+});
 const jobs = ref<CrawlJob[]>([]);
 const hasRunningJobs = computed(() => jobs.value.some((j) => j.status === "RUNNING"));
 
@@ -196,6 +200,7 @@ const expandRow = (_: Event, row: Row<CrawlJob>) =>
     </template>
 
     <UTable
+      ref="table"
       sticky
       :data="jobs"
       :columns="columns"

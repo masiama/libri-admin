@@ -18,6 +18,7 @@ const { isOnline } = storeToRefs(useApiStatusStore());
 const search = ref("");
 const debouncedFilter = refDebounced(search, 300);
 const filterRef = useTemplateRef("filter");
+const tableRef = useTemplateRef<{ $el: HTMLElement }>("table");
 
 const ALL_SOURCES = "all";
 const selectedSource = ref(ALL_SOURCES);
@@ -49,6 +50,7 @@ const {
   filter: debouncedFilter,
   source: sourceFilter,
   sorting,
+  scrollEl: tableRef,
 });
 
 watch(sourceFilter, () => (page.value = 1));
@@ -150,6 +152,7 @@ const columns: TableColumn<Book>[] = [
     </template>
 
     <UTable
+      ref="table"
       sticky
       :data="data?.content ?? []"
       :columns="columns"

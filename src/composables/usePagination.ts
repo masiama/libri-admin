@@ -2,7 +2,7 @@ import { useAuth } from "@clerk/vue";
 import * as Sentry from "@sentry/vue";
 import type { SortingState } from "@tanstack/table-core";
 import { createFetch, until } from "@vueuse/core";
-import { computed, ref, type Ref } from "vue";
+import { computed, ref, watch, type Ref } from "vue";
 import * as z from "zod";
 
 import { env } from "@/config";
@@ -25,6 +25,7 @@ type Options = {
   filter?: Ref<string>;
   source?: Ref<string | undefined>;
   size?: number;
+  scrollEl?: Ref<{ $el: HTMLElement } | null>;
 };
 
 type PageParams<T> = T extends PurgatoryBook
@@ -116,6 +117,18 @@ export const usePagination = <T, P extends PageParams<T>>(
   })
     .get()
     .json<PaginatedResponse<T>>();
+
+  watch(
+    fetch.data,
+    (data, prev) => {
+      if (!prev || data?.page.number === prev.page.number) return;
+      // The table itself scrolls on pages, but inside a modal the scrolling parent is further up.
+      let el = options.scrollEl?.value?.$el ?? null;
+      while (el && el.scrollHeight <= el.clientHeight) el = el.parentElement;
+      el?.scrollTo({ top: 0 });
+    },
+    { flush: "post" },
+  );
 
   return { ...fetch, page };
 };
