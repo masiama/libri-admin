@@ -24,6 +24,7 @@ type Options = {
   sorting?: Ref<SortingState>;
   filter?: Ref<string>;
   source?: Ref<string | undefined>;
+  verified?: Ref<boolean | undefined>;
   size?: number;
   scrollEl?: Ref<{ $el: HTMLElement } | null>;
 };
@@ -58,6 +59,7 @@ export const usePagination = <T, P extends PageParams<T>>(
     sort: options.sorting?.value.map((sort) => `${sort.id},${sort.desc ? "desc" : "asc"}`),
     filter: options.filter?.value || undefined,
     source: options.source?.value || undefined,
+    verified: options.verified?.value,
   }));
 
   watch(query, () => (page.value = 1), { flush: "sync" });

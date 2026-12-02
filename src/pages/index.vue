@@ -37,6 +37,8 @@ onMounted(async () => {
   }
 });
 
+const verifiedFilter = ref<boolean>();
+
 const sorting = ref<SortingState>([]);
 const selectedBookIsbns = ref<string[]>([]);
 
@@ -49,6 +51,7 @@ const {
 } = usePagination(getListBooksUrl, BookSchema, {
   filter: debouncedFilter,
   source: sourceFilter,
+  verified: verifiedFilter,
   sorting,
   scrollEl: tableRef,
 });
@@ -107,7 +110,7 @@ const columns: TableColumn<Book>[] = [
   { accessorKey: "isbn", header: "ISBN", meta: { class: { th: "w-36", td: "font-mono" } } },
   { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
-  { id: "actions", meta: { class: { th: "w-36" } } },
+  { id: "actions", meta: { class: { th: "w-46" } } },
 ];
 </script>
 
@@ -132,6 +135,8 @@ const columns: TableColumn<Book>[] = [
         :on-delete="(isbns) => deleteBooksBulk({ isbns })"
         @deleted="refetchBooksAndClearSelection"
       />
+
+      <VerifiedFilter v-model="verifiedFilter" />
 
       <USelect v-model="selectedSource" :items="sourceItems" class="w-40" :disabled="!isOnline" />
 

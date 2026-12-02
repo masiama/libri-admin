@@ -52,5 +52,6 @@ declare module 'vue' {
     USlideover: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Slideover.vue')['default']
     UTable: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Table.vue')['default']
     UTooltip: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Tooltip.vue')['default']
+    VerifiedFilter: typeof import('./src/components/VerifiedFilter.vue')['default']
   }
 }

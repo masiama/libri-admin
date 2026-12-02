@@ -21,6 +21,13 @@ const formId = useId();
 const submitting = ref(false);
 const formBook = ref<Book>();
 const formBookImages = ref<BookImages>({});
+const verifiedIntent = ref<boolean | null>(null);
+
+const verifyButton = computed(() =>
+  formBook.value?.verified
+    ? { label: "Save & revoke", color: "error" as const }
+    : { label: "Save & verify", color: "success" as const },
+);
 
 const isEditMode = computed(() => !!props.book);
 const isSubmitDisabled = computed(() => !isEditMode.value && !formBookImages.value.front);
@@ -49,7 +56,8 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
   submitting.value = true;
   const formData = new FormData();
 
-  formData.append("book", new Blob([JSON.stringify(event.data)], { type: "application/json" }));
+  const book = { ...event.data, verified: verifiedIntent.value };
+  formData.append("book", new Blob([JSON.stringify(book)], { type: "application/json" }));
 
   const { front, back, spine } = formBookImages.value;
   if (front) formData.append("file", front);
@@ -89,13 +97,26 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
     </template>
 
     <template #footer>
-      <UButton
-        type="submit"
-        :form="formId"
-        :loading="submitting"
-        :disabled="isSubmitDisabled || !isOnline"
-        label="Submit"
-      />
+      <div class="flex gap-2">
+        <UButton
+          type="submit"
+          :form="formId"
+          :loading="submitting"
+          :disabled="isSubmitDisabled || !isOnline"
+          label="Save"
+          @click="verifiedIntent = null"
+        />
+        <UButton
+          type="submit"
+          :form="formId"
+          :color="verifyButton.color"
+          variant="soft"
+          :loading="submitting"
+          :disabled="isSubmitDisabled || !isOnline"
+          :label="verifyButton.label"
+          @click="verifiedIntent = !formBook?.verified"
+        />
+      </div>
     </template>
   </USlideover>
 </template>
