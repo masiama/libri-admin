@@ -13,7 +13,8 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "knip": "knip",
-    "gen:api": "orval"
+    "gen:api": "orval",
+    "gen:api:local": "SPEC_URL=$PWD/../libri-api/openapi/openapi.json orval"
   },
   "dependencies": {
     "@clerk/vue": "^2.5.29",

@@ -1,6 +1,8 @@
 import { defineConfig } from "orval";
 
-const SPEC_URL = "https://raw.githubusercontent.com/masiama/libri-api/main/openapi/openapi.json";
+const SPEC_URL =
+  process.env.SPEC_URL ??
+  "https://raw.githubusercontent.com/masiama/libri-api/main/openapi/openapi.json";
 
 export default defineConfig({
   libriApi: {
