@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
+import { watchDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 
+import { listAuthorSuggestions } from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
+import type { AuthorSuggestionDTO } from "@/generated/api/models";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
@@ -80,6 +83,27 @@ watch(
   { deep: true },
 );
 
+const authorSearch = ref("");
+const authorSuggestions = ref<AuthorSuggestionDTO[]>([]);
+let latestAuthorSearch = 0;
+
+watchDebounced(
+  authorSearch,
+  async (q) => {
+    const id = ++latestAuthorSearch;
+    const found = await listAuthorSuggestions({ q, limit: 10 }).catch(() => []);
+    if (id === latestAuthorSearch) authorSuggestions.value = found;
+  },
+  { debounce: 250, immediate: true },
+);
+
+const addAuthor = (input: string) => {
+  authorSearch.value = "";
+  const name = input.trim();
+  if (name && !book.value.authors.includes(name))
+    book.value.authors = [...book.value.authors, name];
+};
+
 const removeBarcode = (index: number) => {
   book.value.barcodes = book.value.barcodes.filter((_, i) => i !== index);
 };
@@ -138,7 +162,22 @@ const addBarcode = () => {
     </UFormField>
 
     <UFormField label="Authors" name="authors">
-      <UInputTags v-model="book.authors" class="w-full" />
+      <UInputMenu
+        v-model="book.authors"
+        v-model:search-term="authorSearch"
+        :items="authorSuggestions"
+        value-key="name"
+        multiple
+        create-item="always"
+        ignore-filter
+        class="w-full"
+        @create="addAuthor"
+      >
+        <template #item-label="{ item }">
+          {{ item.name }}
+          <span class="text-muted">({{ item.count }})</span>
+        </template>
+      </UInputMenu>
     </UFormField>
 
     <UFormField label="URL" name="url" required>

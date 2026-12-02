@@ -109,6 +109,20 @@ export const SetBookVerifiedResponse = zod.object({
   verified: zod.boolean().nullable(),
 });
 
+export const listAuthorSuggestionsQueryQDefault = ``;
+export const listAuthorSuggestionsQueryLimitDefault = 10;
+
+export const ListAuthorSuggestionsQueryParams = zod.object({
+  q: zod.string().default(listAuthorSuggestionsQueryQDefault),
+  limit: zod.int().default(listAuthorSuggestionsQueryLimitDefault),
+});
+
+export const ListAuthorSuggestionsResponseItem = zod.object({
+  name: zod.string(),
+  count: zod.int(),
+});
+export const ListAuthorSuggestionsResponse = zod.array(ListAuthorSuggestionsResponseItem);
+
 export const DeleteBooksBulkBody = zod.object({
   isbns: zod.array(zod.string()),
 });

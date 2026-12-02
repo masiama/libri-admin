@@ -42,7 +42,7 @@ declare module 'vue' {
     UFormField: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/FormField.vue')['default']
     UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
     UInput: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Input.vue')['default']
-    UInputTags: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/InputTags.vue')['default']
+    UInputMenu: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/InputMenu.vue')['default']
     UKbd: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Kbd.vue')['default']
     UModal: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/Modal.vue')['default']
     UNavigationMenu: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_1a69374c19faf07f7fcabe6f3a085f1d/node_modules/@nuxt/ui/dist/runtime/components/NavigationMenu.vue')['default']

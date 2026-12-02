@@ -6,10 +6,12 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI spec version: v0
  */
 import type {
+  AuthorSuggestionDTO,
   BookBatchDeleteRequest,
   BookDTO,
   BookVerifiedRequest,
   CreateBookBody,
+  ListAuthorSuggestionsParams,
   UpdateBookBody,
 } from "../../models";
 
@@ -157,6 +159,32 @@ export const setBookVerified = async (
     method: "PATCH",
     headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
     body: JSON.stringify(bookVerifiedRequest),
+  });
+};
+
+export const getListAuthorSuggestionsUrl = (params?: ListAuthorSuggestionsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/books/authors?${stringifiedParams}`
+    : `/api/v1/admin/books/authors`;
+};
+
+export const listAuthorSuggestions = async (
+  params?: ListAuthorSuggestionsParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<AuthorSuggestionDTO[]> => {
+  return customFetch<AuthorSuggestionDTO[]>(getListAuthorSuggestionsUrl(params), {
+    ...options,
+    method: "GET",
   });
 };
 
