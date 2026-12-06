@@ -43,8 +43,29 @@ const submitErrorMessage = computed(() =>
 
 watch(formBook, () => (formBookImages.value = {}));
 
+const initialSnapshot = ref("");
+const discardOpen = ref(false);
+
+const isDirty = computed(
+  () =>
+    JSON.stringify(formBook.value) !== initialSnapshot.value ||
+    !!Object.keys(formBookImages.value).length,
+);
+
 const openForm = () => {
   formBook.value = props.book ? cloneBook(props.book) : createEmptyBook();
+  initialSnapshot.value = JSON.stringify(formBook.value);
+};
+
+const onOpenChange = (open: boolean) => {
+  if (open || submitting.value) return;
+  if (isDirty.value) discardOpen.value = true;
+  else formBook.value = undefined;
+};
+
+const discard = () => {
+  discardOpen.value = false;
+  formBook.value = undefined;
 };
 
 const onSubmit = (event: FormSubmitEvent<Book>) => {
@@ -79,7 +100,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
 </script>
 
 <template>
-  <USlideover :open="!!formBook" @update:open="formBook = $event ? formBook : undefined">
+  <USlideover :open="!!formBook" @update:open="onOpenChange">
     <slot @click="openForm" />
 
     <template #title>{{ slideoverTitle }}</template>
@@ -94,6 +115,23 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
         :image-required="!isEditMode"
         @submit="onSubmit"
       />
+      <UModal
+        v-model:open="discardOpen"
+        title="Discard changes?"
+        description="You have unsaved changes. If you close now, they will be lost."
+      >
+        <template #footer>
+          <div class="flex w-full justify-end gap-2">
+            <UButton
+              color="neutral"
+              variant="ghost"
+              label="Keep editing"
+              @click="discardOpen = false"
+            />
+            <UButton color="error" label="Discard" @click="discard" />
+          </div>
+        </template>
+      </UModal>
     </template>
 
     <template #footer>
