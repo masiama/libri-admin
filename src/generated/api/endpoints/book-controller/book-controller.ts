@@ -5,21 +5,12 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { BookDTO, ListBooksParams, PagedModelBookDTO } from "../../models";
+import type { OwnedBookDTO, SearchBooksParams } from "../../models";
 
-export const getListBooksUrl = (params?: ListBooksParams) => {
+export const getSearchBooksUrl = (params: SearchBooksParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ["sort"];
-
-    if (Array.isArray(value) && explodeParameters.includes(key)) {
-      value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
-      });
-      return;
-    }
-
     if (value !== undefined) {
       normalizedParams.append(key, value === null ? "null" : String(value));
     }
@@ -30,11 +21,11 @@ export const getListBooksUrl = (params?: ListBooksParams) => {
   return stringifiedParams.length > 0 ? `/api/v1/books?${stringifiedParams}` : `/api/v1/books`;
 };
 
-export const listBooks = async (
-  params?: ListBooksParams,
+export const searchBooks = async (
+  params: SearchBooksParams,
   options?: Parameters<typeof customFetch>[1],
-): Promise<PagedModelBookDTO> => {
-  return customFetch<PagedModelBookDTO>(getListBooksUrl(params), {
+): Promise<OwnedBookDTO[]> => {
+  return customFetch<OwnedBookDTO[]>(getSearchBooksUrl(params), {
     ...options,
     method: "GET",
   });
@@ -47,8 +38,8 @@ export const getGetBookByIsbnUrl = (code: string) => {
 export const getBookByIsbn = async (
   code: string,
   options?: Parameters<typeof customFetch>[1],
-): Promise<BookDTO> => {
-  return customFetch<BookDTO>(getGetBookByIsbnUrl(code), {
+): Promise<OwnedBookDTO> => {
+  return customFetch<OwnedBookDTO>(getGetBookByIsbnUrl(code), {
     ...options,
     method: "GET",
   });

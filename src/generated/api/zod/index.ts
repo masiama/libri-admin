@@ -5,3 +5,4 @@ export * from "./image-controller/image-controller";
 export * from "./ping-controller/ping-controller";
 export * from "./purgatory-controller/purgatory-controller";
 export * from "./source-controller/source-controller";
+export * from "./user-book-controller/user-book-controller";

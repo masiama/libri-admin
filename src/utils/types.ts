@@ -2,21 +2,21 @@ import * as z from "zod";
 
 import {
   ApprovePurgatoryBookResponse,
-  GetBookByIsbnResponse,
+  CreateBookResponse,
   ListCrawlJobErrorsResponse,
   ListCrawlJobsResponse,
 } from "@/generated/api/zod";
 
 export const PageMetadataSchema = ListCrawlJobsResponse.shape.page;
 
-const BookBarcodeItemSchema = GetBookByIsbnResponse.shape.barcodes.unwrap();
+const BookBarcodeItemSchema = CreateBookResponse.shape.barcodes.unwrap();
 
 export const BarcodeSchema = BookBarcodeItemSchema.extend({
   value: z.string().nonempty("Barcode value is required"),
   type: z.string().nonempty("Barcode type is required"),
 }).strict();
 
-export const BookSchema = GetBookByIsbnResponse.extend({
+export const BookSchema = CreateBookResponse.extend({
   isbn: z.string().nonempty("ISBN is required"),
   title: z.string().nonempty("Title is required"),
   authors: z.array(z.string().nonempty()),

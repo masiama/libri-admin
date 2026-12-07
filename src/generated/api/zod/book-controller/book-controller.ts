@@ -6,74 +6,47 @@
  */
 import * as zod from "zod";
 
-export const listBooksQueryPageDefault = 0;
-export const listBooksQueryPageMin = 0;
+export const SearchBooksQueryParams = zod.object({
+  q: zod.string(),
+});
 
-export const listBooksQuerySizeDefault = 20;
-export const listBooksQuerySizeMin = 1;
-
-export const ListBooksQueryParams = zod.object({
-  filter: zod.string().optional(),
-  source: zod.string().optional(),
-  verified: zod.boolean().optional(),
-  page: zod
-    .int()
-    .min(listBooksQueryPageMin)
-    .default(listBooksQueryPageDefault)
-    .describe("Zero-based page index (0..N)"),
-  size: zod
-    .int()
-    .min(listBooksQuerySizeMin)
-    .default(listBooksQuerySizeDefault)
-    .describe("The size of the page to be returned"),
-  sort: zod
-    .array(zod.string())
-    .optional()
-    .describe(
-      "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+export const SearchBooksResponseItem = zod.object({
+  book: zod.object({
+    isbn: zod.string(),
+    title: zod.string(),
+    authors: zod.array(zod.string()),
+    url: zod.string(),
+    sourceName: zod.string(),
+    barcodes: zod.array(
+      zod.object({
+        value: zod.string(),
+        type: zod.string(),
+      }),
     ),
-});
-
-export const ListBooksResponse = zod.object({
-  content: zod.array(
-    zod.object({
-      isbn: zod.string(),
-      title: zod.string(),
-      authors: zod.array(zod.string()),
-      url: zod.string(),
-      sourceName: zod.string(),
-      barcodes: zod.array(
-        zod.object({
-          value: zod.string(),
-          type: zod.string(),
-        }),
-      ),
-      verified: zod.boolean().nullable(),
-    }),
-  ),
-  page: zod.object({
-    size: zod.int(),
-    number: zod.int(),
-    totalElements: zod.int(),
-    totalPages: zod.int(),
+    verified: zod.boolean().nullable(),
   }),
+  owned: zod.boolean(),
 });
+export const SearchBooksResponse = zod.array(SearchBooksResponseItem);
 
 export const GetBookByIsbnParams = zod.object({
   code: zod.string(),
 });
 
 export const GetBookByIsbnResponse = zod.object({
-  isbn: zod.string(),
-  title: zod.string(),
-  authors: zod.array(zod.string()),
-  url: zod.string(),
-  sourceName: zod.string(),
-  barcodes: zod.array(
-    zod.object({
-      value: zod.string(),
-      type: zod.string(),
-    }),
-  ),
-  verified: zod.boolean().nullable(),
+  book: zod.object({
+    isbn: zod.string(),
+    title: zod.string(),
+    authors: zod.array(zod.string()),
+    url: zod.string(),
+    sourceName: zod.string(),
+    barcodes: zod.array(
+      zod.object({
+        value: zod.string(),
+        type: zod.string(),
+      }),
+    ),
+    verified: zod.boolean().nullable(),
+  }),
+  owned: zod.boolean(),
 });

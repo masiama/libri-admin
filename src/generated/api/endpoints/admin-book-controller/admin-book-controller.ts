@@ -11,6 +11,8 @@ import type {
   BookDTO,
   CreateBookBody,
   ListAuthorSuggestionsParams,
+  ListBooksParams,
+  PagedModelBookDTO,
   UpdateBookBody,
 } from "../../models";
 
@@ -101,6 +103,41 @@ export const deleteBook = async (
   return customFetch<void>(getDeleteBookUrl(isbn), {
     ...options,
     method: "DELETE",
+  });
+};
+
+export const getListBooksUrl = (params?: ListBooksParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? "null" : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/books?${stringifiedParams}`
+    : `/api/v1/admin/books`;
+};
+
+export const listBooks = async (
+  params?: ListBooksParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<PagedModelBookDTO> => {
+  return customFetch<PagedModelBookDTO>(getListBooksUrl(params), {
+    ...options,
+    method: "GET",
   });
 };
 
