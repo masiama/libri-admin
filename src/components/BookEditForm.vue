@@ -14,7 +14,7 @@ import { BarcodeSchema, BookSchema, type Book, type BookImages } from "@/utils/t
 const book = defineModel<Book>("book", { required: true });
 const bookImages = defineModel<BookImages>("bookImages", { required: true });
 
-defineProps<{ formId: string; isbnDisabled?: boolean; imageRequired?: boolean }>();
+const props = defineProps<{ formId: string; savedIsbn?: string; imageRequired?: boolean }>();
 defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
 
 const { sourceOptions } = storeToRefs(useSourcesStore());
@@ -73,8 +73,9 @@ const failedSides = ref(new Set<string>());
 const imageUrl = (side: keyof BookImages) => {
   const file = bookImages.value[side];
   if (file) return createObjectUrl(file);
-  if (failedSides.value.has(side) || !book.value.isbn) return undefined;
-  return getBookImageUrl(book.value, side);
+  const isbn = props.savedIsbn ?? book.value.isbn;
+  if (failedSides.value.has(side) || !isbn) return undefined;
+  return getBookImageUrl({ ...book.value, isbn }, side);
 };
 
 watch(
@@ -154,7 +155,7 @@ const addBarcode = () => {
     </UFormField>
 
     <UFormField label="ISBN" name="isbn" required>
-      <UInput v-model="book.isbn" :disabled="isbnDisabled" class="w-full" />
+      <UInput v-model="book.isbn" class="w-full" />
     </UFormField>
 
     <UFormField label="Title" name="title" required>

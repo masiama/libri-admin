@@ -85,7 +85,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
   if (back) formData.append("back", back);
   if (spine) formData.append("spine", spine);
 
-  const url = isEditMode.value ? getUpdateBookUrl(event.data.isbn) : getCreateBookUrl();
+  const url = isEditMode.value ? getUpdateBookUrl(props.book!.isbn) : getCreateBookUrl();
   const method = isEditMode.value ? "PUT" : "POST";
 
   customFetch<BookDTO>(url, { method, body: formData })
@@ -111,7 +111,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
         v-model:book="formBook"
         v-model:book-images="formBookImages"
         :form-id="formId"
-        :isbn-disabled="isEditMode"
+        :saved-isbn="props.book?.isbn"
         :image-required="!isEditMode"
         @submit="onSubmit"
       />
