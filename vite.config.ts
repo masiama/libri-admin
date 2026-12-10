@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      vueRouter(),
+      vueRouter({ caseSensitive: false }),
       vue(),
       vueDevTools(),
       ui({
@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
         project: "libri-admin",
         authToken: env.SENTRY_AUTH_TOKEN,
         telemetry: false,
-        sourcemaps: { filesToDeleteAfterUpload: ["./dist/**/*.map"] },
+        sourcemaps: { delete: true },
         disable: !env.SENTRY_AUTH_TOKEN,
       }),
     ],
