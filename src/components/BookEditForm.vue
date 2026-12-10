@@ -4,7 +4,10 @@ import { watchDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 
-import { listAuthorSuggestions } from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
+import {
+  listAuthorSuggestions,
+  listSeriesSuggestions,
+} from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
 import type { SuggestionDTO } from "@/generated/api/models";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
@@ -84,19 +87,36 @@ watch(
   { deep: true },
 );
 
-const authorSearch = ref("");
-const authorSuggestions = ref<SuggestionDTO[]>([]);
-let latestAuthorSearch = 0;
+const useSuggestions = (list: typeof listAuthorSuggestions) => {
+  const search = ref("");
+  const items = ref<SuggestionDTO[]>([]);
+  let latest = 0;
+  watchDebounced(
+    search,
+    async (q) => {
+      const id = ++latest;
+      const found = await list({ q, limit: 10 }).catch(() => []);
+      if (id === latest) items.value = found;
+    },
+    { debounce: 250, immediate: true },
+  );
+  return { search, items };
+};
 
-watchDebounced(
-  authorSearch,
-  async (q) => {
-    const id = ++latestAuthorSearch;
-    const found = await listAuthorSuggestions({ q, limit: 10 }).catch(() => []);
-    if (id === latestAuthorSearch) authorSuggestions.value = found;
-  },
-  { debounce: 250, immediate: true },
-);
+const { search: authorSearch, items: authorSuggestions } = useSuggestions(listAuthorSuggestions);
+const { search: seriesSearch, items: seriesSuggestions } = useSuggestions(listSeriesSuggestions);
+
+const setSeries = (input: string | null) => {
+  seriesSearch.value = "";
+  book.value.series = input?.trim() || null;
+  if (!book.value.series) book.value.seriesIndex = null;
+};
+
+const seriesOpen = ref(false);
+const createSeries = (input: string) => {
+  setSeries(input);
+  seriesOpen.value = false;
+};
 
 const addAuthor = (input: string) => {
   authorSearch.value = "";
@@ -180,6 +200,43 @@ const addBarcode = () => {
         </template>
       </UInputMenu>
     </UFormField>
+
+    <div class="flex gap-4">
+      <UFormField label="Series" name="series" class="flex-1">
+        <UInputMenu
+          :model-value="book.series"
+          v-model:search-term="seriesSearch"
+          v-model:open="seriesOpen"
+          :items="seriesSuggestions"
+          value-key="name"
+          create-item="always"
+          ignore-filter
+          clear
+          class="w-full"
+          @update:model-value="setSeries"
+          @create="createSeries"
+          @clear="setSeries(null)"
+        >
+          <template #item-label="{ item }">
+            {{ item.name }}
+            <span class="text-muted">({{ item.count }})</span>
+          </template>
+        </UInputMenu>
+      </UFormField>
+
+      <UFormField label="Volume" name="seriesIndex" class="w-32">
+        <UInputNumber
+          :model-value="book.seriesIndex"
+          :min="0"
+          :max="9999.9"
+          :step="1"
+          :step-snapping="false"
+          :format-options="{ maximumFractionDigits: 1 }"
+          :disabled="!book.series"
+          @update:model-value="book.seriesIndex = $event ?? null"
+        />
+      </UFormField>
+    </div>
 
     <UFormField label="URL" name="url" required>
       <UInput v-model="book.url" class="w-full" />
