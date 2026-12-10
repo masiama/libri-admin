@@ -5,7 +5,7 @@ import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 
 import { listAuthorSuggestions } from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
-import type { AuthorSuggestionDTO } from "@/generated/api/models";
+import type { SuggestionDTO } from "@/generated/api/models";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
@@ -85,7 +85,7 @@ watch(
 );
 
 const authorSearch = ref("");
-const authorSuggestions = ref<AuthorSuggestionDTO[]>([]);
+const authorSuggestions = ref<SuggestionDTO[]>([]);
 let latestAuthorSearch = 0;
 
 watchDebounced(

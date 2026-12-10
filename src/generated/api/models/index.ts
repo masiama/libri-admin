@@ -5,7 +5,6 @@
  * OpenAPI spec version: v0
  */
 
-export * from "./authorSuggestionDTO";
 export * from "./barcodeDTO";
 export * from "./bookBatchDeleteRequest";
 export * from "./bookDTO";
@@ -23,6 +22,7 @@ export * from "./listCrawlJobErrorsParams";
 export * from "./listCrawlJobsParams";
 export * from "./listMyBooksParams";
 export * from "./listPurgatoryBooksParams";
+export * from "./listSeriesSuggestionsParams";
 export * from "./ownedBookDTO";
 export * from "./pagedModelBookDTO";
 export * from "./pagedModelCrawlJobDTO";
@@ -37,4 +37,5 @@ export * from "./purgatoryBookDTO";
 export * from "./purgatoryBulkDeleteRequest";
 export * from "./searchBooksParams";
 export * from "./sourceDTO";
+export * from "./suggestionDTO";
 export * from "./updateBookBody";

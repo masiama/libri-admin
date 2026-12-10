@@ -15,4 +15,8 @@ export interface BookDTO {
   barcodes: BarcodeDTO[];
   /** @nullable */
   verified: boolean | null;
+  /** @nullable */
+  series: string | null;
+  /** @nullable */
+  seriesIndex: number | null;
 }

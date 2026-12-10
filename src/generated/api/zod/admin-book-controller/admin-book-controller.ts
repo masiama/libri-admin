@@ -24,6 +24,8 @@ export const UpdateBookBody = zod.object({
       }),
     ),
     verified: zod.boolean().nullable(),
+    series: zod.string().nullable(),
+    seriesIndex: zod.number().nullable(),
   }),
   file: zod.instanceof(Blob).optional(),
   back: zod.instanceof(Blob).optional(),
@@ -43,6 +45,8 @@ export const UpdateBookResponse = zod.object({
     }),
   ),
   verified: zod.boolean().nullable(),
+  series: zod.string().nullable(),
+  seriesIndex: zod.number().nullable(),
 });
 
 export const DeleteBookParams = zod.object({
@@ -94,6 +98,8 @@ export const ListBooksResponse = zod.object({
         }),
       ),
       verified: zod.boolean().nullable(),
+      series: zod.string().nullable(),
+      seriesIndex: zod.number().nullable(),
     }),
   ),
   page: zod.object({
@@ -118,6 +124,8 @@ export const CreateBookBody = zod.object({
       }),
     ),
     verified: zod.boolean().nullable(),
+    series: zod.string().nullable(),
+    seriesIndex: zod.number().nullable(),
   }),
   file: zod.instanceof(Blob),
   back: zod.instanceof(Blob).optional(),
@@ -137,7 +145,23 @@ export const CreateBookResponse = zod.object({
     }),
   ),
   verified: zod.boolean().nullable(),
+  series: zod.string().nullable(),
+  seriesIndex: zod.number().nullable(),
 });
+
+export const listSeriesSuggestionsQueryQDefault = ``;
+export const listSeriesSuggestionsQueryLimitDefault = 10;
+
+export const ListSeriesSuggestionsQueryParams = zod.object({
+  q: zod.string().default(listSeriesSuggestionsQueryQDefault),
+  limit: zod.int().default(listSeriesSuggestionsQueryLimitDefault),
+});
+
+export const ListSeriesSuggestionsResponseItem = zod.object({
+  name: zod.string(),
+  count: zod.int(),
+});
+export const ListSeriesSuggestionsResponse = zod.array(ListSeriesSuggestionsResponseItem);
 
 export const listAuthorSuggestionsQueryQDefault = ``;
 export const listAuthorSuggestionsQueryLimitDefault = 10;

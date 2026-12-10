@@ -6,13 +6,14 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI spec version: v0
  */
 import type {
-  AuthorSuggestionDTO,
   BookBatchDeleteRequest,
   BookDTO,
   CreateBookBody,
   ListAuthorSuggestionsParams,
   ListBooksParams,
+  ListSeriesSuggestionsParams,
   PagedModelBookDTO,
+  SuggestionDTO,
   UpdateBookBody,
 } from "../../models";
 
@@ -181,6 +182,32 @@ export const createBook = async (
   return customFetch<BookDTO>(getCreateBookUrl(), requestInit);
 };
 
+export const getListSeriesSuggestionsUrl = (params?: ListSeriesSuggestionsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/books/series?${stringifiedParams}`
+    : `/api/v1/admin/books/series`;
+};
+
+export const listSeriesSuggestions = async (
+  params?: ListSeriesSuggestionsParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<SuggestionDTO[]> => {
+  return customFetch<SuggestionDTO[]>(getListSeriesSuggestionsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
 export const getListAuthorSuggestionsUrl = (params?: ListAuthorSuggestionsParams) => {
   const normalizedParams = new URLSearchParams();
 
@@ -200,8 +227,8 @@ export const getListAuthorSuggestionsUrl = (params?: ListAuthorSuggestionsParams
 export const listAuthorSuggestions = async (
   params?: ListAuthorSuggestionsParams,
   options?: Parameters<typeof customFetch>[1],
-): Promise<AuthorSuggestionDTO[]> => {
-  return customFetch<AuthorSuggestionDTO[]>(getListAuthorSuggestionsUrl(params), {
+): Promise<SuggestionDTO[]> => {
+  return customFetch<SuggestionDTO[]>(getListAuthorSuggestionsUrl(params), {
     ...options,
     method: "GET",
   });

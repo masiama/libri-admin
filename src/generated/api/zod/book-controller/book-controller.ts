@@ -24,6 +24,8 @@ export const SearchBooksResponseItem = zod.object({
       }),
     ),
     verified: zod.boolean().nullable(),
+    series: zod.string().nullable(),
+    seriesIndex: zod.number().nullable(),
   }),
   owned: zod.boolean(),
 });
@@ -47,6 +49,8 @@ export const GetBookByIsbnResponse = zod.object({
       }),
     ),
     verified: zod.boolean().nullable(),
+    series: zod.string().nullable(),
+    seriesIndex: zod.number().nullable(),
   }),
   owned: zod.boolean(),
 });

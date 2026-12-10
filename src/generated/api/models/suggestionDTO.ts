@@ -5,7 +5,7 @@
  * OpenAPI spec version: v0
  */
 
-export interface AuthorSuggestionDTO {
+export interface SuggestionDTO {
   name: string;
   count: number;
 }

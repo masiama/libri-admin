@@ -23,6 +23,8 @@ export const AddMyBookResponse = zod.object({
     }),
   ),
   verified: zod.boolean().nullable(),
+  series: zod.string().nullable(),
+  seriesIndex: zod.number().nullable(),
 });
 
 export const listMyBooksQueryPageDefault = 0;
@@ -65,6 +67,8 @@ export const ListMyBooksResponse = zod.object({
         }),
       ),
       verified: zod.boolean().nullable(),
+      series: zod.string().nullable(),
+      seriesIndex: zod.number().nullable(),
     }),
   ),
   page: zod.object({

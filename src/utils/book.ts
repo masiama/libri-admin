@@ -20,4 +20,6 @@ export const createEmptyBook = (): Book => ({
   sourceName: "",
   barcodes: [],
   verified: null,
+  series: null,
+  seriesIndex: null,
 });

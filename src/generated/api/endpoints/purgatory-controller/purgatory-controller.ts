@@ -48,6 +48,16 @@ const getHeaders = (
   >;
 };
 
+const jsonRequestOptions = <Method extends string>(
+  method: Method,
+  body: unknown,
+  headers: globalThis.Parameters<typeof getHeaders>[number],
+) => ({
+  method,
+  headers: getHeaders({ "Content-Type": "application/json" }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getApprovePurgatoryBookUrl = (id: number) => {
   return `/api/v1/admin/purgatory/${id}/approve`;
 };
@@ -59,9 +69,7 @@ export const approvePurgatoryBook = async (
 ): Promise<PurgatoryBookDTO> => {
   return customFetch<PurgatoryBookDTO>(getApprovePurgatoryBookUrl(id), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(purgatoryApproveRequest),
+    ...jsonRequestOptions("POST", purgatoryApproveRequest, options?.headers),
   });
 };
 
@@ -124,8 +132,6 @@ export const deletePurgatoryBooksBulk = async (
 ): Promise<void> => {
   return customFetch<void>(getDeletePurgatoryBooksBulkUrl(), {
     ...options,
-    method: "DELETE",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(purgatoryBulkDeleteRequest),
+    ...jsonRequestOptions("DELETE", purgatoryBulkDeleteRequest, options?.headers),
   });
 };
