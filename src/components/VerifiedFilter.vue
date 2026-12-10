@@ -11,10 +11,10 @@ const { isOnline } = storeToRefs(useApiStatusStore());
 
 const state = computed<State>(() =>
   verified.value === undefined
-    ? { icon: "i-lucide-minus", color: "neutral", label: "All books" }
+    ? { icon: "i-lucide-minus", color: "neutral", label: "All" }
     : verified.value
-      ? { icon: "i-lucide-check", color: "success", label: "Verified only" }
-      : { icon: "i-lucide-x", color: "error", label: "Not verified only" },
+      ? { icon: "i-lucide-check", color: "success", label: "Verified" }
+      : { icon: "i-lucide-x", color: "error", label: "Not verified" },
 );
 
 const cycle = () =>
@@ -22,15 +22,12 @@ const cycle = () =>
 </script>
 
 <template>
-  <UTooltip :text="state.label">
-    <UButton
-      :icon="state.icon"
-      :color="state.color"
-      :aria-label="state.label"
-      square
-      variant="outline"
-      :disabled="!isOnline"
-      @click="cycle"
-    />
-  </UTooltip>
+  <UButton
+    :icon="state.icon"
+    :color="state.color"
+    :label="state.label"
+    variant="outline"
+    :disabled="!isOnline"
+    @click="cycle"
+  />
 </template>
