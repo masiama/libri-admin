@@ -202,6 +202,14 @@ const columns: TableColumn<Book>[] = [
         <UBadge variant="subtle" color="neutral">{{ row.getValue("sourceName") }}</UBadge>
       </template>
 
+      <template #title-cell="{ row }">
+        {{ row.original.title }}
+        <span v-if="row.original.series" class="text-muted">
+          ·
+          {{ [row.original.series, row.original.seriesIndex].filter((v) => v != null).join(" #") }}
+        </span>
+      </template>
+
       <template #authors-cell="{ row }">
         {{ row.original.authors.join(", ") }}
       </template>
