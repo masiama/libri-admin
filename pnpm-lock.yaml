@@ -40,8 +40,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@sentry/vite-plugin':
-        specifier: ^11.24.0
-        version: 11.24.0
+        specifier: ^11.26.0
+        version: 11.26.0
       '@tsconfig/node24':
         specifier: ^24.0.6
         version: 24.0.6
@@ -1653,8 +1653,8 @@ packages:
     resolution: {integrity: sha512-BDfNBIo9TNcoLFz1Fa0Ca0CB6OAbDsZNdyibxWsXdmDviGsFUy8zopbR5/AbpZPpLY/pJtLJlywgFxXq4jnfvQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/bundler-plugins@11.24.0':
-    resolution: {integrity: sha512-6MHOy8QzlQ6ZMo0BahyakjNAgJUFRZfs+7Vy/DvkYb7ka7al2q21BQQfXb0p1Nv6EYtGpDJLoVccngqmVOF3cQ==}
+  '@sentry/bundler-plugins@11.26.0':
+    resolution: {integrity: sha512-9Be8xzHOvQJ/BdoGKZHoQPGg3g5sftg7XAZNEhLo9bP+HdsCdpoct1PAK7ajXIDyM/LOgprVASRNnJz5Qp+xKw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
       rollup: '>=3.2.0'
@@ -1669,8 +1669,16 @@ packages:
     resolution: {integrity: sha512-5bJK79u1g3ATUn9pbv7v5DrBSBjc30Ae9NkjSj6YhR6PlZO80gHyppXnl7O6hsujwuRHhb9hVWIUA1dlkD1YFQ==}
     engines: {node: '>=14'}
 
+  '@sentry/conventions@0.38.0':
+    resolution: {integrity: sha512-JMjECG8vRRZUffebxoqx9BVorVd0J0u4t9xJGY3E2VAGce47v/C6JutV+5muoEXHgDrx68OnMFaQA8qNeD/0tw==}
+    engines: {node: '>=14'}
+
   '@sentry/core@11.24.0':
     resolution: {integrity: sha512-iDz/1vLF9CmJlZhhiK8I8lr6T2F0o+1A6SiniP65rnYc/3HmYJkwIeQtEGoDLN7KnHwAHH3UQKCMqz44/gzgAA==}
+    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
+
+  '@sentry/core@11.26.0':
+    resolution: {integrity: sha512-YB9NFkO4hbw4CR7Jprwu15xykTN8y4xVK8qKPfax6EVx5uq4r8A92NHomGr+beUuw8/UoJ04X6G/VzdHjkBErA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sentry/feedback@11.24.0':
@@ -1685,8 +1693,8 @@ packages:
     resolution: {integrity: sha512-ASqeb0sWFgq6J+qyKiUSMwR/Y4Qz8adE+mYWGapSLPQtJ+DlbHui3mYMjeHz0RD//C4e81r/aaKXQegfrrAiZg==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/vite-plugin@11.24.0':
-    resolution: {integrity: sha512-Tr7MjG+gfoMIlnr1mVKkkHDbQeifilBhsGncyyqGEUvf6CmHjl2tkwhvbUxB1Zgsexu0ToIrtqf8pcJWm5ECYw==}
+  '@sentry/vite-plugin@11.26.0':
+    resolution: {integrity: sha512-eKkL3mm1tC5s6cfgh+S5lSPwxxka5I0xZm2ObVAzB7b2eryzsa0/CexTmIo38+Weuj39jzWkkm0bFiFT+bB7sQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sentry/vue@11.24.0':
@@ -5195,9 +5203,9 @@ snapshots:
       '@sentry/replay': 11.24.0
       '@sentry/replay-canvas': 11.24.0
 
-  '@sentry/bundler-plugins@11.24.0':
+  '@sentry/bundler-plugins@11.26.0':
     dependencies:
-      '@sentry/core': 11.24.0
+      '@sentry/core': 11.26.0
       glob: 14.0.9
       magic-string: 1.4.5
       oxc-parser: 0.152.0
@@ -5205,9 +5213,15 @@ snapshots:
 
   '@sentry/conventions@0.37.0': {}
 
+  '@sentry/conventions@0.38.0': {}
+
   '@sentry/core@11.24.0':
     dependencies:
       '@sentry/conventions': 0.37.0
+
+  '@sentry/core@11.26.0':
+    dependencies:
+      '@sentry/conventions': 0.38.0
 
   '@sentry/feedback@11.24.0':
     dependencies:
@@ -5224,9 +5238,9 @@ snapshots:
       '@sentry/browser-utils': 11.24.0
       '@sentry/core': 11.24.0
 
-  '@sentry/vite-plugin@11.24.0':
+  '@sentry/vite-plugin@11.26.0':
     dependencies:
-      '@sentry/bundler-plugins': 11.24.0
+      '@sentry/bundler-plugins': 11.26.0
     transitivePeerDependencies:
       - rollup
       - webpack
