@@ -6,9 +6,11 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI spec version: v0
  */
 import type {
+  AuthorAliasDTO,
   AuthorNameRequest,
   DetachAuthorAliasParams,
   DetachAuthorResponse,
+  GetAuthorAliasParams,
   ListApprovedAuthorsParams,
   ListUnapprovedAuthorsParams,
   MergeAuthorsRequest,
@@ -198,6 +200,32 @@ export const listUnapprovedAuthors = async (
   options?: Parameters<typeof customFetch>[1],
 ): Promise<PagedModelUnapprovedAuthorDTO> => {
   return customFetch<PagedModelUnapprovedAuthorDTO>(getListUnapprovedAuthorsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetAuthorAliasUrl = (params: GetAuthorAliasParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/authors/alias?${stringifiedParams}`
+    : `/api/v1/admin/authors/alias`;
+};
+
+export const getAuthorAlias = async (
+  params: GetAuthorAliasParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<AuthorAliasDTO> => {
+  return customFetch<AuthorAliasDTO>(getGetAuthorAliasUrl(params), {
     ...options,
     method: "GET",
   });

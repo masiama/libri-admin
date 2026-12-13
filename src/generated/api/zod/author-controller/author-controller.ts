@@ -119,6 +119,14 @@ export const ListUnapprovedAuthorsResponse = zod.object({
   }),
 });
 
+export const GetAuthorAliasQueryParams = zod.object({
+  name: zod.string(),
+});
+
+export const GetAuthorAliasResponse = zod.object({
+  approved: zod.string().nullable(),
+});
+
 export const DetachAuthorAliasQueryParams = zod.object({
   name: zod.string(),
 });

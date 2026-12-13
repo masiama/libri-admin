@@ -6,6 +6,7 @@
  */
 
 export * from "./approvedAuthorDTO";
+export * from "./authorAliasDTO";
 export * from "./authorNameRequest";
 export * from "./authorSuggestionDTO";
 export * from "./barcodeDTO";
@@ -19,6 +20,7 @@ export * from "./crawlJobErrorDTO";
 export * from "./createBookBody";
 export * from "./detachAuthorAliasParams";
 export * from "./detachAuthorResponse";
+export * from "./getAuthorAliasParams";
 export * from "./getImageParams";
 export * from "./getImageSide";
 export * from "./listApprovedAuthorsParams";

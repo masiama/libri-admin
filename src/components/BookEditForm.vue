@@ -8,6 +8,7 @@ import {
   listAuthorSuggestions,
   listSeriesSuggestions,
 } from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
+import { getAuthorAlias } from "@/generated/api/endpoints/author-controller/author-controller";
 import type { ListSeriesSuggestionsParams, SuggestionDTO } from "@/generated/api/models";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
@@ -127,6 +128,29 @@ const addAuthor = (input: string) => {
     book.value.authors = [...book.value.authors, name];
 };
 
+const approvedFor = ref<Record<string, string>>({});
+const checkedAuthors = new Set<string>();
+watch(
+  () => book.value.authors,
+  (authors) =>
+    authors
+      .filter((name) => !checkedAuthors.has(name))
+      .forEach((name) => {
+        checkedAuthors.add(name);
+        getAuthorAlias({ name })
+          .then(({ approved }) => {
+            if (approved) approvedFor.value[name] = approved;
+          })
+          .catch(() => checkedAuthors.delete(name));
+      }),
+  { immediate: true },
+);
+const useApproved = (name: string, approved: string) => {
+  book.value.authors = [
+    ...new Set(book.value.authors.map((author) => (author === name ? approved : author))),
+  ];
+};
+
 const removeBarcode = (index: number) => {
   book.value.barcodes = book.value.barcodes.filter((_, i) => i !== index);
 };
@@ -201,6 +225,22 @@ const addBarcode = () => {
           <span class="text-muted">({{ item.count }})</span>
         </template>
       </UInputMenu>
+      <template v-for="name in book.authors" :key="name">
+        <p
+          v-if="approvedFor[name]"
+          role="status"
+          class="text-warning mt-1 flex items-center gap-2 text-sm"
+        >
+          «{{ name }}» is a merged spelling.
+          <UButton
+            size="xs"
+            color="warning"
+            variant="subtle"
+            :label="`Use «${approvedFor[name]}»`"
+            @click="useApproved(name, approvedFor[name])"
+          />
+        </p>
+      </template>
     </UFormField>
 
     <div class="flex gap-4">
