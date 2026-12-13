@@ -111,7 +111,12 @@ const columns: TableColumn<Book>[] = [
   { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
   { accessorKey: "authors", header: "Authors", meta: { class: { td: "truncate" } } },
-  { accessorKey: "verified", header: "Verified", meta: { class: { th: "w-44" } } },
+  { accessorKey: "series", header: "Series", meta: { class: { td: "truncate" } } },
+  {
+    accessorKey: "verified",
+    header: "Verified",
+    meta: { class: { th: "w-32 text-center", td: "text-center" } },
+  },
   { id: "actions", meta: { class: { th: "w-40" } } },
 ];
 </script>
@@ -202,16 +207,12 @@ const columns: TableColumn<Book>[] = [
         <UBadge variant="subtle" color="neutral">{{ row.getValue("sourceName") }}</UBadge>
       </template>
 
-      <template #title-cell="{ row }">
-        {{ row.original.title }}
-        <span v-if="row.original.series" class="text-muted">
-          ·
-          {{ [row.original.series, row.original.seriesIndex].filter((v) => v != null).join(" #") }}
-        </span>
-      </template>
-
       <template #authors-cell="{ row }">
         {{ row.original.authors.join(", ") }}
+      </template>
+
+      <template #series-cell="{ row }">
+        {{ [row.original.series, row.original.seriesIndex].filter((v) => v != null).join(" #") }}
       </template>
 
       <template #verified-cell="{ row }">
@@ -220,9 +221,9 @@ const columns: TableColumn<Book>[] = [
           color="success"
           variant="subtle"
           icon="i-lucide-check"
-          label="Verified"
+          square
         />
-        <UBadge v-else color="error" variant="subtle" icon="i-lucide-x" label="Not verified" />
+        <UBadge v-else color="error" variant="subtle" icon="i-lucide-x" square />
       </template>
 
       <template #actions-cell="{ row }">
