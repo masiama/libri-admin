@@ -214,6 +214,7 @@ const addBarcode = () => {
         v-model:search-term="authorSearch"
         :items="authorSuggestions"
         value-key="name"
+        label-key="name"
         multiple
         create-item="always"
         ignore-filter
