@@ -7,12 +7,16 @@ import { customFetch } from "../../../../api/mutator";
  */
 import type {
   AuthorNameRequest,
+  DetachAuthorAliasParams,
+  DetachAuthorResponse,
   ListApprovedAuthorsParams,
   ListUnapprovedAuthorsParams,
   MergeAuthorsRequest,
   MergeAuthorsResponse,
   PagedModelApprovedAuthorDTO,
   PagedModelUnapprovedAuthorDTO,
+  RenameAuthorRequest,
+  RenameAuthorResponse,
   UnapproveAuthorParams,
 } from "../../models";
 
@@ -150,6 +154,20 @@ export const unapproveAuthor = async (
   });
 };
 
+export const getRenameAuthorUrl = () => {
+  return `/api/v1/admin/authors/approved`;
+};
+
+export const renameAuthor = async (
+  renameAuthorRequest: RenameAuthorRequest,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<RenameAuthorResponse> => {
+  return customFetch<RenameAuthorResponse>(getRenameAuthorUrl(), {
+    ...options,
+    ...jsonRequestOptions("PATCH", renameAuthorRequest, options?.headers),
+  });
+};
+
 export const getListUnapprovedAuthorsUrl = (params?: ListUnapprovedAuthorsParams) => {
   const normalizedParams = new URLSearchParams();
 
@@ -182,5 +200,31 @@ export const listUnapprovedAuthors = async (
   return customFetch<PagedModelUnapprovedAuthorDTO>(getListUnapprovedAuthorsUrl(params), {
     ...options,
     method: "GET",
+  });
+};
+
+export const getDetachAuthorAliasUrl = (params: DetachAuthorAliasParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/authors/aliases?${stringifiedParams}`
+    : `/api/v1/admin/authors/aliases`;
+};
+
+export const detachAuthorAlias = async (
+  params: DetachAuthorAliasParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<DetachAuthorResponse> => {
+  return customFetch<DetachAuthorResponse>(getDetachAuthorAliasUrl(params), {
+    ...options,
+    method: "DELETE",
   });
 };

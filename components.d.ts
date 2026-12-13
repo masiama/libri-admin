@@ -25,6 +25,7 @@ declare module 'vue' {
     CrawlJobStatus: typeof import('./src/components/CrawlJobStatus.vue')['default']
     DeleteBookButton: typeof import('./src/components/DeleteBookButton.vue')['default']
     DeletePurgatoryBookButton: typeof import('./src/components/DeletePurgatoryBookButton.vue')['default']
+    DetachAuthorAliasButton: typeof import('./src/components/DetachAuthorAliasButton.vue')['default']
     Footer: typeof import('./src/components/Footer.vue')['default']
     Header: typeof import('./src/components/Header.vue')['default']
     MergeAuthorsDialog: typeof import('./src/components/MergeAuthorsDialog.vue')['default']

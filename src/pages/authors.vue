@@ -126,9 +126,12 @@ watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => 
         >
           <div class="min-w-0">
             <div class="truncate">{{ author.name }}</div>
-            <div v-if="author.aliases.length" class="text-muted truncate text-sm">
-              {{ author.aliases.join(", ") }}
-            </div>
+            <ul v-if="author.aliases.length" class="text-muted flex flex-wrap gap-x-3 text-sm">
+              <li v-for="alias in author.aliases" :key="alias" class="flex items-center gap-1">
+                {{ alias }}
+                <DetachAuthorAliasButton :name="alias" @detached="refetch" />
+              </li>
+            </ul>
           </div>
           <UBadge class="ml-auto" variant="subtle" color="neutral">{{ author.count }}</UBadge>
           <UButton

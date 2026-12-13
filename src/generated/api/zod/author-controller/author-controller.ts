@@ -69,6 +69,15 @@ export const UnapproveAuthorQueryParams = zod.object({
 
 export const UnapproveAuthorResponse = zod.unknown();
 
+export const RenameAuthorBody = zod.object({
+  name: zod.string(),
+  newName: zod.string(),
+});
+
+export const RenameAuthorResponse = zod.object({
+  books: zod.int(),
+});
+
 export const listUnapprovedAuthorsQueryPageDefault = 0;
 export const listUnapprovedAuthorsQueryPageMin = 0;
 
@@ -108,4 +117,13 @@ export const ListUnapprovedAuthorsResponse = zod.object({
     totalElements: zod.int(),
     totalPages: zod.int(),
   }),
+});
+
+export const DetachAuthorAliasQueryParams = zod.object({
+  name: zod.string(),
+});
+
+export const DetachAuthorAliasResponse = zod.object({
+  restored: zod.int(),
+  skipped: zod.int(),
 });
