@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppLayout: typeof import('./src/components/AppLayout.vue')['default']
+    ApproveAuthorButton: typeof import('./src/components/ApproveAuthorButton.vue')['default']
     ApprovePurgatoryBookButton: typeof import('./src/components/ApprovePurgatoryBookButton.vue')['default']
     AuthorsPane: typeof import('./src/components/AuthorsPane.vue')['default']
     BookEditForm: typeof import('./src/components/BookEditForm.vue')['default']
@@ -47,6 +48,7 @@ declare module 'vue' {
     UInputNumber: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/InputNumber.vue')['default']
     UKbd: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/Kbd.vue')['default']
     UModal: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/Modal.vue')['default']
+    UnapproveAuthorButton: typeof import('./src/components/UnapproveAuthorButton.vue')['default']
     UNavigationMenu: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/NavigationMenu.vue')['default']
     UPageHero: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/PageHero.vue')['default']
     UPagination: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_857802fc15976a0d6bb6ec3d9cb9a493/node_modules/@nuxt/ui/dist/runtime/components/Pagination.vue')['default']

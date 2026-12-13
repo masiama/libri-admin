@@ -8,7 +8,7 @@ import {
   listAuthorSuggestions,
   listSeriesSuggestions,
 } from "@/generated/api/endpoints/admin-book-controller/admin-book-controller";
-import type { SuggestionDTO } from "@/generated/api/models";
+import type { ListSeriesSuggestionsParams, SuggestionDTO } from "@/generated/api/models";
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
@@ -87,9 +87,11 @@ watch(
   { deep: true },
 );
 
-const useSuggestions = (list: typeof listAuthorSuggestions) => {
+const useSuggestions = <T extends SuggestionDTO>(
+  list: (params: ListSeriesSuggestionsParams) => Promise<T[]>,
+) => {
   const search = ref("");
-  const items = ref<SuggestionDTO[]>([]);
+  const items = ref<T[]>([]);
   let latest = 0;
   watchDebounced(
     search,

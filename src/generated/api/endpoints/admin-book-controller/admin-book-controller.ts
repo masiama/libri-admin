@@ -6,6 +6,7 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI spec version: v0
  */
 import type {
+  AuthorSuggestionDTO,
   BookBatchDeleteRequest,
   BookDTO,
   CreateBookBody,
@@ -227,8 +228,8 @@ export const getListAuthorSuggestionsUrl = (params?: ListAuthorSuggestionsParams
 export const listAuthorSuggestions = async (
   params?: ListAuthorSuggestionsParams,
   options?: Parameters<typeof customFetch>[1],
-): Promise<SuggestionDTO[]> => {
-  return customFetch<SuggestionDTO[]>(getListAuthorSuggestionsUrl(params), {
+): Promise<AuthorSuggestionDTO[]> => {
+  return customFetch<AuthorSuggestionDTO[]>(getListAuthorSuggestionsUrl(params), {
     ...options,
     method: "GET",
   });

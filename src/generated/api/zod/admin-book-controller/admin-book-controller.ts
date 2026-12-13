@@ -174,6 +174,7 @@ export const ListAuthorSuggestionsQueryParams = zod.object({
 export const ListAuthorSuggestionsResponseItem = zod.object({
   name: zod.string(),
   count: zod.int(),
+  approved: zod.boolean(),
 });
 export const ListAuthorSuggestionsResponse = zod.array(ListAuthorSuggestionsResponseItem);
 

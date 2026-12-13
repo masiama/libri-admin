@@ -27,6 +27,11 @@ const approved = usePagination(getListApprovedAuthorsUrl, ApprovedAuthorSchema, 
   size: SIZE,
 });
 
+const refetchAll = () => {
+  unapproved.execute();
+  approved.execute();
+};
+
 watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => {
   const error = unapprovedError ?? approvedError;
   if (error && error.name !== "AbortError") {
@@ -55,6 +60,7 @@ watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => 
         >
           <span class="min-w-0 truncate">{{ author.name }}</span>
           <UBadge class="ml-auto" variant="subtle" color="neutral">{{ author.count }}</UBadge>
+          <ApproveAuthorButton :name="author.name" @approved="refetchAll" />
         </li>
       </AuthorsPane>
 
@@ -70,7 +76,7 @@ watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => 
         <li
           v-for="author in approved.data.value?.content"
           :key="author.name"
-          class="flex items-start gap-3 px-4 py-2"
+          class="flex items-center gap-3 px-4 py-2"
         >
           <div class="min-w-0">
             <div class="truncate">{{ author.name }}</div>
@@ -79,6 +85,11 @@ watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => 
             </div>
           </div>
           <UBadge class="ml-auto" variant="subtle" color="neutral">{{ author.count }}</UBadge>
+          <UnapproveAuthorButton
+            :name="author.name"
+            :has-aliases="author.aliases.length > 0"
+            @unapproved="refetchAll"
+          />
         </li>
       </AuthorsPane>
     </div>

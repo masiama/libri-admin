@@ -6,47 +6,6 @@
  */
 import * as zod from "zod";
 
-export const listUnapprovedAuthorsQueryPageDefault = 0;
-export const listUnapprovedAuthorsQueryPageMin = 0;
-
-export const listUnapprovedAuthorsQuerySizeDefault = 50;
-export const listUnapprovedAuthorsQuerySizeMin = 1;
-
-export const ListUnapprovedAuthorsQueryParams = zod.object({
-  filter: zod.string().optional(),
-  page: zod
-    .int()
-    .min(listUnapprovedAuthorsQueryPageMin)
-    .default(listUnapprovedAuthorsQueryPageDefault)
-    .describe("Zero-based page index (0..N)"),
-  size: zod
-    .int()
-    .min(listUnapprovedAuthorsQuerySizeMin)
-    .default(listUnapprovedAuthorsQuerySizeDefault)
-    .describe("The size of the page to be returned"),
-  sort: zod
-    .array(zod.string())
-    .optional()
-    .describe(
-      "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
-    ),
-});
-
-export const ListUnapprovedAuthorsResponse = zod.object({
-  content: zod.array(
-    zod.object({
-      name: zod.string(),
-      count: zod.int(),
-    }),
-  ),
-  page: zod.object({
-    size: zod.int(),
-    number: zod.int(),
-    totalElements: zod.int(),
-    totalPages: zod.int(),
-  }),
-});
-
 export const listApprovedAuthorsQueryPageDefault = 0;
 export const listApprovedAuthorsQueryPageMin = 0;
 
@@ -79,6 +38,59 @@ export const ListApprovedAuthorsResponse = zod.object({
       name: zod.string(),
       count: zod.int(),
       aliases: zod.array(zod.string()),
+    }),
+  ),
+  page: zod.object({
+    size: zod.int(),
+    number: zod.int(),
+    totalElements: zod.int(),
+    totalPages: zod.int(),
+  }),
+});
+
+export const ApproveAuthorBody = zod.object({
+  name: zod.string(),
+});
+
+export const ApproveAuthorResponse = zod.unknown();
+
+export const UnapproveAuthorQueryParams = zod.object({
+  name: zod.string(),
+});
+
+export const UnapproveAuthorResponse = zod.unknown();
+
+export const listUnapprovedAuthorsQueryPageDefault = 0;
+export const listUnapprovedAuthorsQueryPageMin = 0;
+
+export const listUnapprovedAuthorsQuerySizeDefault = 50;
+export const listUnapprovedAuthorsQuerySizeMin = 1;
+
+export const ListUnapprovedAuthorsQueryParams = zod.object({
+  filter: zod.string().optional(),
+  page: zod
+    .int()
+    .min(listUnapprovedAuthorsQueryPageMin)
+    .default(listUnapprovedAuthorsQueryPageDefault)
+    .describe("Zero-based page index (0..N)"),
+  size: zod
+    .int()
+    .min(listUnapprovedAuthorsQuerySizeMin)
+    .default(listUnapprovedAuthorsQuerySizeDefault)
+    .describe("The size of the page to be returned"),
+  sort: zod
+    .array(zod.string())
+    .optional()
+    .describe(
+      "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+    ),
+});
+
+export const ListUnapprovedAuthorsResponse = zod.object({
+  content: zod.array(
+    zod.object({
+      name: zod.string(),
+      count: zod.int(),
     }),
   ),
   page: zod.object({

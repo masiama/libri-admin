@@ -6,6 +6,8 @@
  */
 
 export * from "./approvedAuthorDTO";
+export * from "./authorNameRequest";
+export * from "./authorSuggestionDTO";
 export * from "./barcodeDTO";
 export * from "./bookBatchDeleteRequest";
 export * from "./bookDTO";
@@ -43,5 +45,6 @@ export * from "./purgatoryBulkDeleteRequest";
 export * from "./searchBooksParams";
 export * from "./sourceDTO";
 export * from "./suggestionDTO";
+export * from "./unapproveAuthorParams";
 export * from "./unapprovedAuthorDTO";
 export * from "./updateBookBody";

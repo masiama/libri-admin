@@ -6,45 +6,47 @@ import { customFetch } from "../../../../api/mutator";
  * OpenAPI spec version: v0
  */
 import type {
+  AuthorNameRequest,
   ListApprovedAuthorsParams,
   ListUnapprovedAuthorsParams,
   PagedModelApprovedAuthorDTO,
   PagedModelUnapprovedAuthorDTO,
+  UnapproveAuthorParams,
 } from "../../models";
 
-export const getListUnapprovedAuthorsUrl = (params?: ListUnapprovedAuthorsParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ["sort"];
-
-    if (Array.isArray(value) && explodeParameters.includes(key)) {
-      value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
-      });
-      return;
+const getHeaders = (
+  ...sources: (
+    | RequestInit["headers"]
+    | Record<string, string | number | boolean | bigint | readonly string[] | undefined>
+  )[]
+) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries =
+      source instanceof Headers
+        ? source.entries()
+        : Symbol.iterator in source
+          ? Array.from(
+              source as Iterable<Iterable<string>>,
+              (entry) => Array.from(entry) as [string, string],
+            )
+          : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(
+              source,
+            );
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase()))
+        layer.push([name, typeof value === "object" ? value : String(value)]);
     }
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/admin/authors/unapproved?${stringifiedParams}`
-    : `/api/v1/admin/authors/unapproved`;
-};
-
-export const listUnapprovedAuthors = async (
-  params?: ListUnapprovedAuthorsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<PagedModelUnapprovedAuthorDTO> => {
-  return customFetch<PagedModelUnapprovedAuthorDTO>(getListUnapprovedAuthorsUrl(params), {
-    ...options,
-    method: "GET",
-  });
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<
+    RequestInit["headers"],
+    Record<string, unknown>
+  >;
 };
 
 export const getListApprovedAuthorsUrl = (params?: ListApprovedAuthorsParams) => {
@@ -77,6 +79,83 @@ export const listApprovedAuthors = async (
   options?: Parameters<typeof customFetch>[1],
 ): Promise<PagedModelApprovedAuthorDTO> => {
   return customFetch<PagedModelApprovedAuthorDTO>(getListApprovedAuthorsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getApproveAuthorUrl = () => {
+  return `/api/v1/admin/authors/approved`;
+};
+
+export const approveAuthor = async (
+  authorNameRequest: AuthorNameRequest,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<void> => {
+  return customFetch<void>(getApproveAuthorUrl(), {
+    ...options,
+    method: "POST",
+    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
+    body: JSON.stringify(authorNameRequest),
+  });
+};
+
+export const getUnapproveAuthorUrl = (params: UnapproveAuthorParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/authors/approved?${stringifiedParams}`
+    : `/api/v1/admin/authors/approved`;
+};
+
+export const unapproveAuthor = async (
+  params: UnapproveAuthorParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<void> => {
+  return customFetch<void>(getUnapproveAuthorUrl(params), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getListUnapprovedAuthorsUrl = (params?: ListUnapprovedAuthorsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? "null" : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/authors/unapproved?${stringifiedParams}`
+    : `/api/v1/admin/authors/unapproved`;
+};
+
+export const listUnapprovedAuthors = async (
+  params?: ListUnapprovedAuthorsParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<PagedModelUnapprovedAuthorDTO> => {
+  return customFetch<PagedModelUnapprovedAuthorDTO>(getListUnapprovedAuthorsUrl(params), {
     ...options,
     method: "GET",
   });

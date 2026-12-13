@@ -46,7 +46,8 @@ export const customFetch = async <T>(
     response = await fetch(url, {
       method,
       headers,
-      body: isFormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
+      body:
+        isFormData || typeof body === "string" || body === undefined ? body : JSON.stringify(body),
     });
   } catch (error) {
     Sentry.captureException(error, { extra: { url } });
