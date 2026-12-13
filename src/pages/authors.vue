@@ -144,6 +144,7 @@ watch([unapproved.error, approved.error], ([unapprovedError, approvedError]) => 
             :disabled="!isOnline || !selected.size"
             @click="openMerge(author.name)"
           />
+          <RenameAuthorButton :name="author.name" @renamed="refetch" />
           <UnapproveAuthorButton
             :name="author.name"
             :has-aliases="author.aliases.length > 0"
