@@ -38,6 +38,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/authors': RouteRecordInfo<
+      '/authors',
+      '/authors',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/crawler': RouteRecordInfo<
       '/crawler',
       '/crawler',
@@ -75,6 +82,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/authors.vue': {
+      routes:
+        | '/authors'
       views:
         | never
       pathParamNames:

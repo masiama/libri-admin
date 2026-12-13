@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppLayout: typeof import('./src/components/AppLayout.vue')['default']
     ApprovePurgatoryBookButton: typeof import('./src/components/ApprovePurgatoryBookButton.vue')['default']
+    AuthorsPane: typeof import('./src/components/AuthorsPane.vue')['default']
     BookEditForm: typeof import('./src/components/BookEditForm.vue')['default']
     BooksActionsCell: typeof import('./src/components/BooksActionsCell.vue')['default']
     BookUpsertSlideover: typeof import('./src/components/BookUpsertSlideover.vue')['default']

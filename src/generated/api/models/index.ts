@@ -5,6 +5,7 @@
  * OpenAPI spec version: v0
  */
 
+export * from "./approvedAuthorDTO";
 export * from "./barcodeDTO";
 export * from "./bookBatchDeleteRequest";
 export * from "./bookDTO";
@@ -16,6 +17,7 @@ export * from "./crawlJobErrorDTO";
 export * from "./createBookBody";
 export * from "./getImageParams";
 export * from "./getImageSide";
+export * from "./listApprovedAuthorsParams";
 export * from "./listAuthorSuggestionsParams";
 export * from "./listBooksParams";
 export * from "./listCrawlJobErrorsParams";
@@ -23,11 +25,14 @@ export * from "./listCrawlJobsParams";
 export * from "./listMyBooksParams";
 export * from "./listPurgatoryBooksParams";
 export * from "./listSeriesSuggestionsParams";
+export * from "./listUnapprovedAuthorsParams";
 export * from "./ownedBookDTO";
+export * from "./pagedModelApprovedAuthorDTO";
 export * from "./pagedModelBookDTO";
 export * from "./pagedModelCrawlJobDTO";
 export * from "./pagedModelCrawlJobErrorDTO";
 export * from "./pagedModelPurgatoryBookDTO";
+export * from "./pagedModelUnapprovedAuthorDTO";
 export * from "./pageMetadata";
 export * from "./pingResponse";
 export * from "./problemDetail";
@@ -38,4 +43,5 @@ export * from "./purgatoryBulkDeleteRequest";
 export * from "./searchBooksParams";
 export * from "./sourceDTO";
 export * from "./suggestionDTO";
+export * from "./unapprovedAuthorDTO";
 export * from "./updateBookBody";

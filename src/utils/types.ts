@@ -1,10 +1,13 @@
 import * as z from "zod";
 
+import type { ApprovedAuthorDTO, UnapprovedAuthorDTO } from "@/generated/api/models";
 import {
   ApprovePurgatoryBookResponse,
   CreateBookResponse,
+  ListApprovedAuthorsResponse,
   ListCrawlJobErrorsResponse,
   ListCrawlJobsResponse,
+  ListUnapprovedAuthorsResponse,
 } from "@/generated/api/zod";
 
 export const PageMetadataSchema = ListCrawlJobsResponse.shape.page;
@@ -52,3 +55,9 @@ export const CrawlJobErrorSchema = ListCrawlJobErrorsResponse.shape.content.elem
   .extend({ occurredAt: z.coerce.date() })
   .strict();
 export type CrawlJobError = z.infer<typeof CrawlJobErrorSchema>;
+
+export const UnapprovedAuthorSchema = ListUnapprovedAuthorsResponse.shape.content.element.strict();
+export type UnapprovedAuthor = UnapprovedAuthorDTO;
+
+export const ApprovedAuthorSchema = ListApprovedAuthorsResponse.shape.content.element.strict();
+export type ApprovedAuthor = ApprovedAuthorDTO;

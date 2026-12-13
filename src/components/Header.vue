@@ -23,6 +23,7 @@ const isAdmin = useIsAdmin();
 
 const items = computed<NavigationMenuItem[]>(() => [
   { label: "Books", to: "/", active: route.path === "/" },
+  { label: "Authors", to: "/authors", active: route.path === "/authors" },
   ...(isAdmin.value
     ? [
         { label: "Crawler", to: "/crawler", active: route.path === "/crawler" },

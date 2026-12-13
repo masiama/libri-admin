@@ -7,17 +7,21 @@ import * as z from "zod";
 
 import { env } from "@/config";
 import type {
+  ListApprovedAuthorsParams,
   ListBooksParams,
   ListCrawlJobErrorsParams,
   ListCrawlJobsParams,
   ListPurgatoryBooksParams,
+  ListUnapprovedAuthorsParams,
 } from "@/generated/api/models";
 import {
   PageMetadataSchema,
+  type ApprovedAuthor,
   type Book,
   type CrawlJob,
   type CrawlJobError,
   type PurgatoryBook,
+  type UnapprovedAuthor,
 } from "@/utils/types";
 
 type Options = {
@@ -37,7 +41,11 @@ type PageParams<T> = T extends PurgatoryBook
       ? ListCrawlJobsParams
       : T extends CrawlJobError
         ? ListCrawlJobErrorsParams
-        : never;
+        : T extends UnapprovedAuthor
+          ? ListUnapprovedAuthorsParams
+          : T extends ApprovedAuthor
+            ? ListApprovedAuthorsParams
+            : never;
 
 const PaginatedResponseSchema = <T>(itemSchema: z.ZodType<T>) =>
   z.object({
