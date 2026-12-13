@@ -27,6 +27,7 @@ declare module 'vue' {
     DeletePurgatoryBookButton: typeof import('./src/components/DeletePurgatoryBookButton.vue')['default']
     Footer: typeof import('./src/components/Footer.vue')['default']
     Header: typeof import('./src/components/Header.vue')['default']
+    MergeAuthorsDialog: typeof import('./src/components/MergeAuthorsDialog.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SortableColumnHeader: typeof import('./src/components/SortableColumnHeader.vue')['default']

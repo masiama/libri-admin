@@ -9,6 +9,8 @@ import type {
   AuthorNameRequest,
   ListApprovedAuthorsParams,
   ListUnapprovedAuthorsParams,
+  MergeAuthorsRequest,
+  MergeAuthorsResponse,
   PagedModelApprovedAuthorDTO,
   PagedModelUnapprovedAuthorDTO,
   UnapproveAuthorParams,
@@ -47,6 +49,30 @@ const getHeaders = (
     RequestInit["headers"],
     Record<string, unknown>
   >;
+};
+
+const jsonRequestOptions = <Method extends string>(
+  method: Method,
+  body: unknown,
+  headers: globalThis.Parameters<typeof getHeaders>[number],
+) => ({
+  method,
+  headers: getHeaders({ "Content-Type": "application/json" }, headers),
+  body: JSON.stringify(body),
+});
+
+export const getMergeAuthorsUrl = () => {
+  return `/api/v1/admin/authors/merge`;
+};
+
+export const mergeAuthors = async (
+  mergeAuthorsRequest: MergeAuthorsRequest,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<MergeAuthorsResponse> => {
+  return customFetch<MergeAuthorsResponse>(getMergeAuthorsUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", mergeAuthorsRequest, options?.headers),
+  });
 };
 
 export const getListApprovedAuthorsUrl = (params?: ListApprovedAuthorsParams) => {
@@ -94,9 +120,7 @@ export const approveAuthor = async (
 ): Promise<void> => {
   return customFetch<void>(getApproveAuthorUrl(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(authorNameRequest),
+    ...jsonRequestOptions("POST", authorNameRequest, options?.headers),
   });
 };
 

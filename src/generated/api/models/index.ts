@@ -28,6 +28,8 @@ export * from "./listMyBooksParams";
 export * from "./listPurgatoryBooksParams";
 export * from "./listSeriesSuggestionsParams";
 export * from "./listUnapprovedAuthorsParams";
+export * from "./mergeAuthorsRequest";
+export * from "./mergeAuthorsResponse";
 export * from "./ownedBookDTO";
 export * from "./pagedModelApprovedAuthorDTO";
 export * from "./pagedModelBookDTO";

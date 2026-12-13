@@ -35,6 +35,8 @@ watch(
       />
     </div>
 
+    <slot name="banner" />
+
     <ul class="divide-default grow divide-y overflow-y-auto" :class="{ 'opacity-60': loading }">
       <slot />
       <li v-if="data && !data.content.length" class="text-muted px-4 py-2">No authors</li>

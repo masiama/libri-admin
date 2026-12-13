@@ -6,6 +6,15 @@
  */
 import * as zod from "zod";
 
+export const MergeAuthorsBody = zod.object({
+  target: zod.string(),
+  names: zod.array(zod.string()),
+});
+
+export const MergeAuthorsResponse = zod.object({
+  books: zod.int(),
+});
+
 export const listApprovedAuthorsQueryPageDefault = 0;
 export const listApprovedAuthorsQueryPageMin = 0;
 
