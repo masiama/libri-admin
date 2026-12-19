@@ -2,6 +2,7 @@
 import type { FormSubmitEvent } from "@nuxt/ui";
 import { storeToRefs } from "pinia";
 import { computed, ref, useId, watch } from "vue";
+import { onBeforeRouteLeave, useRouter, type RouteLocationNormalized } from "vue-router";
 
 import { customFetch } from "@/api/mutator";
 import { getCreateBookUrl, getUpdateBookUrl } from "@/generated/api/endpoints";
@@ -63,9 +64,25 @@ const onOpenChange = (open: boolean) => {
   else formBook.value = undefined;
 };
 
+const router = useRouter();
+let pendingRoute: RouteLocationNormalized | null = null;
+
+onBeforeRouteLeave((to) => {
+  if (!formBook.value || submitting.value || !isDirty.value) return;
+  pendingRoute = to;
+  discardOpen.value = true;
+  return false;
+});
+
+watch(discardOpen, (open) => {
+  if (!open) pendingRoute = null;
+});
+
 const discard = () => {
   discardOpen.value = false;
   formBook.value = undefined;
+  if (pendingRoute) router.push(pendingRoute);
+  pendingRoute = null;
 };
 
 const onSubmit = (event: FormSubmitEvent<Book>) => {
