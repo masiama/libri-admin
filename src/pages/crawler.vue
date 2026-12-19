@@ -6,6 +6,7 @@ import { formatDate, useNow, useWakeLock } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, onUnmounted, reactive, ref, useTemplateRef, watch } from "vue";
 
+import { useColumnResize } from "@/composables/useColumnResize";
 import { useCrawlJobEvents } from "@/composables/useCrawlJobEvents";
 import { usePagination } from "@/composables/usePagination";
 import {
@@ -126,33 +127,39 @@ const estimatedFinish = (job: CrawlJob) =>
   new Date(job.startedAt.getTime() + (job.estimatedDurationMs ?? 0));
 
 const columns: TableColumn<CrawlJob>[] = [
-  { id: "expand", meta: { class: { th: "w-16", td: "py-0" } } },
-  { accessorKey: "startedAt", meta: { class: { th: "w-44" } } },
-  { accessorKey: "finishedAt", meta: { class: { th: "w-44" } } },
+  { id: "expand", enableResizing: false, size: 64, meta: { class: { td: "py-0" } } },
+  { accessorKey: "startedAt", size: 176 },
+  { accessorKey: "finishedAt", size: 176 },
   {
     id: "duration",
     header: "Duration",
-    meta: { class: { th: "w-44 text-center", td: "text-center" } },
+    size: 176,
+    meta: { class: { th: "text-center", td: "text-center" } },
   },
-  { accessorKey: "sourceName", meta: { class: { th: "w-40" } } },
+  { accessorKey: "sourceName", size: 160 },
   {
     accessorKey: "booksFound",
     header: "Books Found",
-    meta: { class: { th: "w-40 text-center", td: "text-center" } },
+    size: 160,
+    meta: { class: { th: "text-center", td: "text-center" } },
   },
   {
     accessorKey: "errorCount",
     header: "Errors",
-    meta: { class: { th: "w-30 text-center", td: "text-center" } },
+    size: 120,
+    meta: { class: { th: "text-center", td: "text-center" } },
   },
   {
     accessorKey: "status",
     header: "Status",
-    meta: { class: { th: "w-32 text-center", td: "text-center" } },
+    size: 128,
+    meta: { class: { th: "text-center", td: "text-center" } },
   },
   { accessorKey: "errorMessage", header: "Error", meta: { class: { td: "truncate" } } },
-  { id: "actions", meta: { class: { th: "w-16", td: "py-0" } } },
+  { id: "actions", enableResizing: false, size: 64, meta: { class: { td: "py-0" } } },
 ];
+
+const columnSizing = useColumnResize(columns, "crawler");
 
 const expandRow = (_: Event, row: Row<CrawlJob>) =>
   row.original.errorMessage && row.toggleExpanded();
@@ -201,6 +208,8 @@ const expandRow = (_: Event, row: Row<CrawlJob>) =>
 
     <UTable
       ref="table"
+      v-model:column-sizing="columnSizing"
+      :column-sizing-options="{ enableColumnResizing: true, columnResizeMode: 'onChange' }"
       sticky
       :data="jobs"
       :columns="columns"
@@ -212,25 +221,25 @@ const expandRow = (_: Event, row: Row<CrawlJob>) =>
       :ui="{
         base: 'table-fixed border-separate border-spacing-0 w-full',
         tbody: '[&>tr]:last:[&>td]:border-b-0',
-        th: 'bg-elevated/50 py-2',
+        th: 'relative bg-elevated/50 py-2',
         td: 'border-b border-default py-2',
         separator: 'h-0',
       }"
     >
-      <template #startedAt-header="{ column }">
-        <SortableColumnHeader :column="column" label="Started At" />
+      <template #startedAt-header="{ header }">
+        <SortableColumnHeader :header="header" label="Started At" />
       </template>
 
-      <template #finishedAt-header="{ column }">
-        <SortableColumnHeader :column="column" label="Finished At" />
+      <template #finishedAt-header="{ header }">
+        <SortableColumnHeader :header="header" label="Finished At" />
       </template>
 
-      <template #sourceName-header="{ column }">
-        <SortableColumnHeader :column="column" label="Source" />
+      <template #sourceName-header="{ header }">
+        <SortableColumnHeader :header="header" label="Source" />
       </template>
 
-      <template #booksFound-header="{ column }">
-        <SortableColumnHeader :column="column" label="Books Found" />
+      <template #booksFound-header="{ header }">
+        <SortableColumnHeader :header="header" label="Books Found" />
       </template>
 
       <template #expand-cell="{ row }">

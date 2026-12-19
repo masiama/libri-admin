@@ -6,6 +6,7 @@ import { formatDate, refDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, ref, useTemplateRef, watch } from "vue";
 
+import { useColumnResize } from "@/composables/useColumnResize";
 import { usePagination } from "@/composables/usePagination";
 import { deletePurgatoryBooksBulk, getListPurgatoryBooksUrl } from "@/generated/api/endpoints";
 import { useApiStatusStore } from "@/stores/apiStatus";
@@ -85,13 +86,15 @@ watch(selectableBookIds, (ids) => {
 defineShortcuts({ "/": () => filterRef.value?.inputRef?.focus() });
 
 const columns: TableColumn<PurgatoryBook>[] = [
-  { id: "select", header: "", meta: { class: { th: "w-12" } } },
-  { accessorKey: "invalidIsbn", header: "ISBN", meta: { class: { th: "w-40" } } },
-  { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
-  { accessorKey: "createdAt", meta: { class: { th: "w-44" } } },
+  { id: "select", enableResizing: false, header: "", size: 48 },
+  { accessorKey: "invalidIsbn", header: "ISBN", size: 160 },
+  { accessorKey: "sourceName", size: 144 },
+  { accessorKey: "createdAt", size: 176 },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
-  { id: "actions", meta: { class: { th: "w-46" } } },
+  { id: "actions", enableResizing: false, size: 184 },
 ];
+
+const columnSizing = useColumnResize(columns, "purgatory");
 
 watch(data, (newData) => {
   newData?.content.forEach((book) => {
@@ -133,6 +136,8 @@ const resetIsbn = (book: PurgatoryBook) => {
 
     <UTable
       ref="table"
+      v-model:column-sizing="columnSizing"
+      :column-sizing-options="{ enableColumnResizing: true, columnResizeMode: 'onChange' }"
       sticky
       :data="data?.content ?? []"
       :columns="columns"
@@ -143,7 +148,7 @@ const resetIsbn = (book: PurgatoryBook) => {
       :ui="{
         base: 'table-fixed border-separate border-spacing-0 w-full',
         tbody: '[&>tr]:last:[&>td]:border-b-0',
-        th: 'bg-elevated/50 py-2',
+        th: 'relative bg-elevated/50 py-2',
         td: 'border-b border-default py-2',
         separator: 'h-0',
       }"
@@ -157,16 +162,16 @@ const resetIsbn = (book: PurgatoryBook) => {
         />
       </template>
 
-      <template #sourceName-header="{ column }">
-        <SortableColumnHeader :column="column" label="Source" />
+      <template #sourceName-header="{ header }">
+        <SortableColumnHeader :header="header" label="Source" />
       </template>
 
-      <template #title-header="{ column }">
-        <SortableColumnHeader :column="column" label="Title" />
+      <template #title-header="{ header }">
+        <SortableColumnHeader :header="header" label="Title" />
       </template>
 
-      <template #createdAt-header="{ column }">
-        <SortableColumnHeader :column="column" label="Date" />
+      <template #createdAt-header="{ header }">
+        <SortableColumnHeader :header="header" label="Date" />
       </template>
 
       <template #select-cell="{ row }">

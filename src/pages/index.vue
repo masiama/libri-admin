@@ -6,6 +6,7 @@ import { refDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 
+import { useColumnResize } from "@/composables/useColumnResize";
 import { usePagination } from "@/composables/usePagination";
 import { deleteBooksBulk, getListBooksUrl, listSources } from "@/generated/api/endpoints";
 import { useApiStatusStore } from "@/stores/apiStatus";
@@ -106,19 +107,22 @@ watch(selectableBookIsbns, (isbns) => {
 defineShortcuts({ "/": () => filterRef.value?.inputRef?.focus() });
 
 const columns: TableColumn<Book>[] = [
-  { id: "select", header: "", meta: { class: { th: "w-12" } } },
-  { accessorKey: "isbn", header: "ISBN", meta: { class: { th: "w-36", td: "font-mono" } } },
-  { accessorKey: "sourceName", meta: { class: { th: "w-36" } } },
+  { id: "select", enableResizing: false, header: "", size: 48 },
+  { accessorKey: "isbn", header: "ISBN", size: 144, meta: { class: { td: "font-mono" } } },
+  { accessorKey: "sourceName", size: 144 },
   { accessorKey: "title", meta: { class: { td: "truncate" } } },
   { accessorKey: "authors", header: "Authors", meta: { class: { td: "truncate" } } },
   { accessorKey: "series", header: "Series", meta: { class: { td: "truncate" } } },
   {
     accessorKey: "verified",
     header: "Verified",
-    meta: { class: { th: "w-32 text-center", td: "text-center" } },
+    size: 128,
+    meta: { class: { th: "text-center", td: "text-center" } },
   },
-  { id: "actions", meta: { class: { th: "w-40" } } },
+  { id: "actions", enableResizing: false, size: 160 },
 ];
+
+const columnSizing = useColumnResize(columns, "books");
 </script>
 
 <template>
@@ -163,6 +167,8 @@ const columns: TableColumn<Book>[] = [
 
     <UTable
       ref="table"
+      v-model:column-sizing="columnSizing"
+      :column-sizing-options="{ enableColumnResizing: true, columnResizeMode: 'onChange' }"
       sticky
       :data="data?.content ?? []"
       :columns="columns"
@@ -173,7 +179,7 @@ const columns: TableColumn<Book>[] = [
       :ui="{
         base: 'table-fixed border-separate border-spacing-0 w-full',
         tbody: '[&>tr]:last:[&>td]:border-b-0',
-        th: 'bg-elevated/50 py-2',
+        th: 'relative bg-elevated/50 py-2',
         td: 'border-b border-default py-2',
         separator: 'h-0',
       }"
@@ -187,12 +193,12 @@ const columns: TableColumn<Book>[] = [
         />
       </template>
 
-      <template #sourceName-header="{ column }">
-        <SortableColumnHeader :column="column" label="Source" />
+      <template #sourceName-header="{ header }">
+        <SortableColumnHeader :header="header" label="Source" />
       </template>
 
-      <template #title-header="{ column }">
-        <SortableColumnHeader :column="column" label="Title" />
+      <template #title-header="{ header }">
+        <SortableColumnHeader :header="header" label="Title" />
       </template>
 
       <template #select-cell="{ row }">
