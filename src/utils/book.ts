@@ -1,6 +1,7 @@
 import { getGetImageUrl } from "@/generated/api/endpoints";
 import type { GetImageSide } from "@/generated/api/models";
 
+import { tidyBarcodes } from "./isbn";
 import type { Book } from "./types";
 
 export const getBookImageUrl = (book: Book, side: GetImageSide) =>
@@ -9,7 +10,7 @@ export const getBookImageUrl = (book: Book, side: GetImageSide) =>
 export const cloneBook = (book: Book): Book => ({
   ...book,
   authors: [...book.authors],
-  barcodes: book.barcodes.map((b) => ({ ...b })),
+  barcodes: tidyBarcodes(book.isbn, book.barcodes),
 });
 
 export const createEmptyBook = (): Book => ({

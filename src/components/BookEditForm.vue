@@ -13,13 +13,14 @@ import type { ListSeriesSuggestionsParams, SuggestionDTO } from "@/generated/api
 import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
+import { splitIsbns, tidyBarcodes } from "@/utils/isbn";
 import { BarcodeSchema, BookSchema, type Book, type BookImages } from "@/utils/types";
 
 const book = defineModel<Book>("book", { required: true });
 const bookImages = defineModel<BookImages>("bookImages", { required: true });
 
 const props = defineProps<{ formId: string; savedIsbn?: string; imageRequired?: boolean }>();
-defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
+const emit = defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
 
 const { sourceOptions } = storeToRefs(useSourcesStore());
 
@@ -155,19 +156,40 @@ const removeBarcode = (index: number) => {
   book.value.barcodes = book.value.barcodes.filter((_, i) => i !== index);
 };
 
+const tidy = () => {
+  book.value.barcodes = tidyBarcodes(book.value.isbn, book.value.barcodes);
+};
+
+const onIsbnBlur = () => {
+  const [main = "", ...extras] = splitIsbns(book.value.isbn);
+  book.value.isbn = main;
+  if (extras.length) book.value.barcodes.push({ type: "isbn", value: extras.join(",") });
+  tidy();
+};
+
+const tidyUnlessButton = (event: FocusEvent) => {
+  if ((event.relatedTarget as HTMLElement | null)?.tagName !== "BUTTON") tidy();
+};
+
+const onBarcodeTypeBlur = (index: number, event: FocusEvent) => {
+  const barcode = book.value.barcodes[index]!;
+  barcode.type = barcode.type.trim().toLowerCase();
+  tidyUnlessButton(event);
+};
+
+const onSubmit = (event: FormSubmitEvent<Book>) => {
+  book.value.barcodes.forEach((barcode) => (barcode.type = barcode.type.trim().toLowerCase()));
+  onIsbnBlur();
+  emit("submit", { ...event, data: { ...event.data, ...book.value } });
+};
+
 const addBarcode = () => {
   book.value.barcodes.push({ type: "", value: "" });
 };
 </script>
 
 <template>
-  <UForm
-    :id="formId"
-    :schema="BookSchema"
-    :state="book"
-    class="space-y-4"
-    @submit="$emit('submit', $event)"
-  >
+  <UForm :id="formId" :schema="BookSchema" :state="book" class="space-y-4" @submit="onSubmit">
     <UFormField
       v-for="{ side, label } in sides"
       :key="side"
@@ -201,7 +223,7 @@ const addBarcode = () => {
     </UFormField>
 
     <UFormField label="ISBN" name="isbn" required>
-      <UInput v-model="book.isbn" class="w-full" />
+      <UInput v-model="book.isbn" class="w-full" @blur="onIsbnBlur" />
     </UFormField>
 
     <UFormField label="Title" name="title" required>
@@ -290,7 +312,7 @@ const addBarcode = () => {
       <USelect v-model="book.sourceName" :items="sourceOptions" class="w-full" />
     </UFormField>
 
-    <UFormField label="Barcodes" name="barcodes" required>
+    <UFormField label="Barcodes" name="barcodes">
       <div class="mb-4 flex flex-col gap-y-2" v-if="book.barcodes.length">
         <UForm
           v-for="(barcode, index) in book.barcodes"
@@ -306,8 +328,12 @@ const addBarcode = () => {
               :ui="{ error: 'm-1' }"
             >
               <UFieldGroup>
-                <UInput v-model="barcode.type" placeholder="Type" />
-                <UInput v-model="barcode.value" placeholder="Value" />
+                <UInput
+                  v-model="barcode.type"
+                  placeholder="Type"
+                  @blur="onBarcodeTypeBlur(index, $event)"
+                />
+                <UInput v-model="barcode.value" placeholder="Value" @blur="tidyUnlessButton" />
                 <UButton
                   color="neutral"
                   variant="subtle"

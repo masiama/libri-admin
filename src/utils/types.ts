@@ -25,7 +25,7 @@ export const BookSchema = CreateBookResponse.extend({
   authors: z.array(z.string().nonempty()),
   url: z.url(),
   sourceName: z.string().nonempty("Source is required"),
-  barcodes: z.array(BarcodeSchema).nonempty("At least one barcode is required"),
+  barcodes: z.array(BarcodeSchema),
 }).strict();
 export type Book = z.infer<typeof BookSchema>;
 export type BookImages = Partial<Record<"front" | "back" | "spine", File>>;
