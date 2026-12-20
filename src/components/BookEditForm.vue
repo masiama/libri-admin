@@ -14,10 +14,17 @@ import { useSourcesStore } from "@/stores/sources";
 import { createObjectUrl, showErrorToast } from "@/utils";
 import { getBookImageUrl } from "@/utils/book";
 import { splitIsbns, tidyBarcodes } from "@/utils/isbn";
-import { BarcodeSchema, BookSchema, type Book, type BookImages } from "@/utils/types";
+import {
+  BarcodeSchema,
+  BookSchema,
+  type Book,
+  type BookImages,
+  type RemovableSide,
+} from "@/utils/types";
 
 const book = defineModel<Book>("book", { required: true });
 const bookImages = defineModel<BookImages>("bookImages", { required: true });
+const removedImages = defineModel<RemovableSide[]>("removedImages", { required: true });
 
 const props = defineProps<{ formId: string; savedIsbn?: string; imageRequired?: boolean }>();
 const emit = defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
@@ -78,6 +85,7 @@ const failedSides = ref(new Set<string>());
 const imageUrl = (side: keyof BookImages) => {
   const file = bookImages.value[side];
   if (file) return createObjectUrl(file);
+  if (removedImages.value.includes(side as RemovableSide)) return undefined;
   const isbn = props.savedIsbn ?? book.value.isbn;
   if (failedSides.value.has(side) || !isbn) return undefined;
   return getBookImageUrl({ ...book.value, isbn }, side);
@@ -88,6 +96,12 @@ watch(
   () => failedSides.value.clear(),
   { deep: true },
 );
+
+const toggleRemoved = (side: RemovableSide) => {
+  removedImages.value = removedImages.value.includes(side)
+    ? removedImages.value.filter((s) => s !== side)
+    : [...removedImages.value, side];
+};
 
 const useSuggestions = <T extends SuggestionDTO>(
   list: (params: ListSeriesSuggestionsParams) => Promise<T[]>,
@@ -235,6 +249,28 @@ const addBarcode = () => {
           </UCard>
         </UFileUpload>
       </div>
+      <template v-if="side !== 'front' && props.savedIsbn && !bookImages[side]">
+        <UButton
+          v-if="removedImages.includes(side)"
+          color="neutral"
+          variant="subtle"
+          size="xs"
+          icon="i-lucide-undo-2"
+          label="Undo remove (the image is deleted when you save)"
+          class="mt-2"
+          @click="toggleRemoved(side)"
+        />
+        <UButton
+          v-else-if="imageUrl(side)"
+          color="neutral"
+          variant="subtle"
+          size="xs"
+          icon="i-lucide-trash"
+          label="Remove image"
+          class="mt-2"
+          @click="toggleRemoved(side)"
+        />
+      </template>
     </UFormField>
 
     <UFormField label="ISBN" name="isbn" required>

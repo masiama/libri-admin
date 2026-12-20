@@ -1,6 +1,7 @@
 export * from "./admin-book-controller/admin-book-controller";
 export * from "./author-controller/author-controller";
 export * from "./book-controller/book-controller";
+export * from "./collection-controller/collection-controller";
 export * from "./crawler-controller/crawler-controller";
 export * from "./image-controller/image-controller";
 export * from "./ping-controller/ping-controller";

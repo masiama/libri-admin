@@ -6,6 +6,7 @@
  */
 
 export type ListMyBooksParams = {
+  unsorted?: boolean;
   /**
    * Zero-based page index (0..N)
    * @minimum 0

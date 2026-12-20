@@ -16,6 +16,7 @@ import type {
   PagedModelBookDTO,
   SuggestionDTO,
   UpdateBookBody,
+  UpdateBookParams,
 } from "../../models";
 
 const getHeaders = (
@@ -53,13 +54,31 @@ const getHeaders = (
   >;
 };
 
-export const getUpdateBookUrl = (isbn: string) => {
-  return `/api/v1/admin/books/${isbn}`;
+export const getUpdateBookUrl = (isbn: string, params?: UpdateBookParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["removeImages"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? "null" : String(v));
+      });
+      return;
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/books/${isbn}?${stringifiedParams}`
+    : `/api/v1/admin/books/${isbn}`;
 };
 
 export const updateBook = async (
   isbn: string,
   updateBookBody?: UpdateBookBody,
+  params?: UpdateBookParams,
   options?: Parameters<typeof customFetch>[1],
 ): Promise<BookDTO> => {
   const formData =
@@ -91,7 +110,7 @@ export const updateBook = async (
   } else {
     requestInit.body = formData;
   }
-  return customFetch<BookDTO>(getUpdateBookUrl(isbn), requestInit);
+  return customFetch<BookDTO>(getUpdateBookUrl(isbn, params), requestInit);
 };
 
 export const getDeleteBookUrl = (isbn: string) => {

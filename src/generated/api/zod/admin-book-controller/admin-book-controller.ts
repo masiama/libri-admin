@@ -10,6 +10,10 @@ export const UpdateBookParams = zod.object({
   isbn: zod.string(),
 });
 
+export const UpdateBookQueryParams = zod.object({
+  removeImages: zod.array(zod.enum(["front", "back", "spine"])).optional(),
+});
+
 export const UpdateBookBody = zod.object({
   book: zod.object({
     isbn: zod.string(),

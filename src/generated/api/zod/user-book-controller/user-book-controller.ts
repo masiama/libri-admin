@@ -27,6 +27,7 @@ export const AddMyBookResponse = zod.object({
   seriesIndex: zod.number().nullable(),
 });
 
+export const listMyBooksQueryUnsortedDefault = false;
 export const listMyBooksQueryPageDefault = 0;
 export const listMyBooksQueryPageMin = 0;
 
@@ -34,6 +35,7 @@ export const listMyBooksQuerySizeDefault = 20;
 export const listMyBooksQuerySizeMin = 1;
 
 export const ListMyBooksQueryParams = zod.object({
+  unsorted: zod.boolean().default(listMyBooksQueryUnsortedDefault),
   page: zod
     .int()
     .min(listMyBooksQueryPageMin)
@@ -78,6 +80,13 @@ export const ListMyBooksResponse = zod.object({
     totalPages: zod.int(),
   }),
 });
+
+export const ListMyBookCollectionsParams = zod.object({
+  isbn: zod.string(),
+});
+
+export const ListMyBookCollectionsResponseItem = zod.int();
+export const ListMyBookCollectionsResponse = zod.array(ListMyBookCollectionsResponseItem);
 
 export const RemoveMyBookParams = zod.object({
   isbn: zod.string(),

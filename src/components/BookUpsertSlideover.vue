@@ -10,7 +10,7 @@ import type { BookDTO } from "@/generated/api/models";
 import { useApiStatusStore } from "@/stores/apiStatus";
 import { catchPromiseError, showErrorToast, showSuccessToast } from "@/utils";
 import { cloneBook, createEmptyBook } from "@/utils/book";
-import { type Book, type BookImages } from "@/utils/types";
+import type { Book, BookImages, RemovableSide } from "@/utils/types";
 
 const props = defineProps<{ book?: Book }>();
 const emit = defineEmits<{ (e: "saved"): Promise<void> }>();
@@ -22,6 +22,7 @@ const formId = useId();
 const submitting = ref(false);
 const formBook = ref<Book>();
 const formBookImages = ref<BookImages>({});
+const formRemovedImages = ref<RemovableSide[]>([]);
 const verifiedIntent = ref<boolean | null>(null);
 
 const verifyButton = computed(() =>
@@ -42,7 +43,10 @@ const submitErrorMessage = computed(() =>
     : "An error occurred while creating the book.",
 );
 
-watch(formBook, () => (formBookImages.value = {}));
+watch(formBook, () => {
+  formBookImages.value = {};
+  formRemovedImages.value = [];
+});
 
 const initialSnapshot = ref("");
 const discardOpen = ref(false);
@@ -50,7 +54,8 @@ const discardOpen = ref(false);
 const isDirty = computed(
   () =>
     JSON.stringify(formBook.value) !== initialSnapshot.value ||
-    !!Object.keys(formBookImages.value).length,
+    !!Object.keys(formBookImages.value).length ||
+    !!formRemovedImages.value.length,
 );
 
 const openForm = () => {
@@ -102,7 +107,9 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
   if (back) formData.append("back", back);
   if (spine) formData.append("spine", spine);
 
-  const url = isEditMode.value ? getUpdateBookUrl(props.book!.isbn) : getCreateBookUrl();
+  const url = isEditMode.value
+    ? getUpdateBookUrl(props.book!.isbn, { removeImages: formRemovedImages.value })
+    : getCreateBookUrl();
   const method = isEditMode.value ? "PUT" : "POST";
 
   customFetch<BookDTO>(url, { method, body: formData })
@@ -127,6 +134,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
         v-if="formBook"
         v-model:book="formBook"
         v-model:book-images="formBookImages"
+        v-model:removed-images="formRemovedImages"
         :form-id="formId"
         :saved-isbn="props.book?.isbn"
         :image-required="!isEditMode"

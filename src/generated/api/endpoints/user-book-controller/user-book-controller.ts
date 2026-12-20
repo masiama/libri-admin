@@ -56,6 +56,20 @@ export const listMyBooks = async (
   });
 };
 
+export const getListMyBookCollectionsUrl = (isbn: string) => {
+  return `/api/v1/me/books/${isbn}/collections`;
+};
+
+export const listMyBookCollections = async (
+  isbn: string,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<number[]> => {
+  return customFetch<number[]>(getListMyBookCollectionsUrl(isbn), {
+    ...options,
+    method: "GET",
+  });
+};
+
 export const getRemoveMyBookUrl = (isbn: string) => {
   return `/api/v1/me/books/${isbn}`;
 };

@@ -29,6 +29,7 @@ export const BookSchema = CreateBookResponse.extend({
 }).strict();
 export type Book = z.infer<typeof BookSchema>;
 export type BookImages = Partial<Record<"front" | "back" | "spine", File>>;
+export type RemovableSide = "back" | "spine";
 
 export const CrawlJobSchema = ListCrawlJobsResponse.shape.content.element
   .extend({
