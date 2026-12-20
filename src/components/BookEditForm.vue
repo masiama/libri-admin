@@ -2,7 +2,7 @@
 import type { FormSubmitEvent } from "@nuxt/ui";
 import { watchDebounced } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { ref, watch } from "vue";
+import { nextTick, ref, watch } from "vue";
 
 import {
   listAuthorSuggestions,
@@ -183,13 +183,28 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
   emit("submit", { ...event, data: { ...event.data, ...book.value } });
 };
 
+const onError = async () => {
+  await nextTick();
+  const invalid = document
+    .getElementById(props.formId)
+    ?.querySelector<HTMLElement>("[aria-invalid=true]");
+  invalid?.focus();
+};
+
 const addBarcode = () => {
   book.value.barcodes.push({ type: "", value: "" });
 };
 </script>
 
 <template>
-  <UForm :id="formId" :schema="BookSchema" :state="book" class="space-y-4" @submit="onSubmit">
+  <UForm
+    :id="formId"
+    :schema="BookSchema"
+    :state="book"
+    class="space-y-4"
+    @submit="onSubmit"
+    @error="onError"
+  >
     <UFormField
       v-for="{ side, label } in sides"
       :key="side"
