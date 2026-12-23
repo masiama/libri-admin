@@ -26,7 +26,7 @@ const book = defineModel<Book>("book", { required: true });
 const bookImages = defineModel<BookImages>("bookImages", { required: true });
 const removedImages = defineModel<RemovableSide[]>("removedImages", { required: true });
 
-const props = defineProps<{ formId: string; savedIsbn?: string; imageRequired?: boolean }>();
+const props = defineProps<{ formId: string; savedIsbn?: string }>();
 const emit = defineEmits<{ (e: "submit", event: FormSubmitEvent<Book>): void }>();
 
 const { sourceOptions } = storeToRefs(useSourcesStore());
@@ -219,12 +219,7 @@ const addBarcode = () => {
     @submit="onSubmit"
     @error="onError"
   >
-    <UFormField
-      v-for="{ side, label } in sides"
-      :key="side"
-      :label="label"
-      :required="side === 'front' && imageRequired"
-    >
+    <UFormField v-for="{ side, label } in sides" :key="side" :label="label">
       <div
         @dragenter.capture="allowDrag"
         @dragover.capture="allowDrag"

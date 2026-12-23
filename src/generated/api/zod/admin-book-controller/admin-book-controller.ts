@@ -131,7 +131,7 @@ export const CreateBookBody = zod.object({
     series: zod.string().nullable(),
     seriesIndex: zod.number().nullable(),
   }),
-  file: zod.instanceof(Blob),
+  file: zod.instanceof(Blob).optional(),
   back: zod.instanceof(Blob).optional(),
   spine: zod.instanceof(Blob).optional(),
 });

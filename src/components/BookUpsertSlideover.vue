@@ -8,7 +8,7 @@ import { customFetch } from "@/api/mutator";
 import { getCreateBookUrl, getUpdateBookUrl } from "@/generated/api/endpoints";
 import type { BookDTO } from "@/generated/api/models";
 import { useApiStatusStore } from "@/stores/apiStatus";
-import { catchPromiseError, showErrorToast, showSuccessToast } from "@/utils";
+import { catchPromiseError, showSuccessToast } from "@/utils";
 import { cloneBook, createEmptyBook } from "@/utils/book";
 import type { Book, BookImages, RemovableSide } from "@/utils/types";
 
@@ -32,7 +32,6 @@ const verifyButton = computed(() =>
 );
 
 const isEditMode = computed(() => !!props.book);
-const isSubmitDisabled = computed(() => !isEditMode.value && !formBookImages.value.front);
 const slideoverTitle = computed(() => (isEditMode.value ? "Edit Book" : "Add Book"));
 const submitSuccessMessage = computed(() =>
   isEditMode.value ? "Book updated successfully!" : "Book created successfully!",
@@ -91,11 +90,6 @@ const discard = () => {
 };
 
 const onSubmit = (event: FormSubmitEvent<Book>) => {
-  if (!isEditMode.value && !formBookImages.value.front) {
-    showErrorToast(toast, "Cover image is required when creating a book.");
-    return;
-  }
-
   submitting.value = true;
   const formData = new FormData();
 
@@ -137,7 +131,6 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
         v-model:removed-images="formRemovedImages"
         :form-id="formId"
         :saved-isbn="props.book?.isbn"
-        :image-required="!isEditMode"
         @submit="onSubmit"
       />
       <UModal
@@ -165,7 +158,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
           type="submit"
           :form="formId"
           :loading="submitting"
-          :disabled="isSubmitDisabled || !isOnline"
+          :disabled="!isOnline"
           label="Save"
           @click="verifiedIntent = null"
         />
@@ -175,7 +168,7 @@ const onSubmit = (event: FormSubmitEvent<Book>) => {
           :color="verifyButton.color"
           variant="soft"
           :loading="submitting"
-          :disabled="isSubmitDisabled || !isOnline"
+          :disabled="!isOnline"
           :label="verifyButton.label"
           @click="verifiedIntent = !formBook?.verified"
         />
