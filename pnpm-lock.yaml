@@ -13,13 +13,13 @@ importers:
         version: 2.5.37(vue@3.5.48(typescript@6.0.3))
       '@nuxt/ui':
         specifier: ^4.13.3
-        version: 4.13.3(2a8ba6002da1fbc9f06c9f398910de0e)
+        version: 4.13.3(f0c025593d434f68571b9545a5240e74)
       '@sentry/vue':
         specifier: ^11.29.0
         version: 11.29.0(vue@3.5.48(typescript@6.0.3))
       '@tanstack/table-core':
-        specifier: ^8.21.3
-        version: 8.21.3
+        specifier: ^9.3.8
+        version: 9.3.8
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@6.0.3))
@@ -1786,9 +1786,16 @@ packages:
   '@tanstack/query-core@5.109.0':
     resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
 
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
   '@tanstack/table-core@8.21.3':
     resolution: {integrity: sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==}
     engines: {node: '>=12'}
+
+  '@tanstack/table-core@9.3.8':
+    resolution: {integrity: sha512-+6gvQJKRrKdoxXqwCxM1SLsLtH+BnwhcyqrPWlsIxnoqufhPPTgN2TwDm3acYBhZbSNv6zs8eM+5PfAXNVMplA==}
+    engines: {node: '>=20'}
 
   '@tanstack/virtual-core@3.22.2':
     resolution: {integrity: sha512-z/4l0ofpCPSTQPOlKp7BEzCr0ojvKwjJ1RYadtgILUqhTM15hsRPJ5nCKCWRiphZzqT9tBJjBD+Ol81FgK+PCg==}
@@ -3199,8 +3206,8 @@ packages:
     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
     engines: {node: '>=18'}
 
-  prosemirror-changeset@2.5.1:
-    resolution: {integrity: sha512-QsFXLikkQypTLW06j62tH8Yzukw7CbSZJ17CnEuz/9zMDFlCB/riQcXXBHqS6P/ApQ9n91kNcbqd0zjAQFHEkg==}
+  prosemirror-changeset@2.5.0:
+    resolution: {integrity: sha512-CdYVroZq6MKkq7levKkGFIfOkU8ZnpOXyX1oUjkTJhbmWM11ikkhFqdKlwZ1rJa8e3FSTHrP9wFUGLTeCdjMew==}
 
   prosemirror-commands@1.7.3:
     resolution: {integrity: sha512-0qasJJL5b8qa12ofih8FNsEHHGND83CxKHTYqnkyBB0jZXyeoZCnknJW/TjSs9Tv3l5aHWTnCaPeYI8BdpCIJQ==}
@@ -3232,11 +3239,11 @@ packages:
   prosemirror-tables@1.8.5:
     resolution: {integrity: sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw==}
 
-  prosemirror-transform@1.14.0:
-    resolution: {integrity: sha512-jlK8a3GCPkk7KsFPR6I5FhSXL7PuwcIskvXXEFYf6GirCaXh7DIfkEO+fVgHSBRLVIIjuEOP7aZjeu/REJNYOA==}
+  prosemirror-transform@1.13.1:
+    resolution: {integrity: sha512-51Zo6e7ZdZw6VQh1TS3HMHgEbUWmEDm8bXsytl8ZEIGy2yffhHHd6ztB6RP43KXMC+jWCXuZFqOJurty2A8eFw==}
 
-  prosemirror-view@1.46.0:
-    resolution: {integrity: sha512-roml193dTwXi1JHxLjCWSxqrA1WEquhCE3czpXbOYwDOl0GKFXRBOZUq88tB/FxaVodDPukMF5BV62yjjnVisA==}
+  prosemirror-view@1.45.0:
+    resolution: {integrity: sha512-QjM9xIIls7k/76hKTsXowdUw+YiJLWhSkcjrDIJw6EQre/8zpF1Ni3iRBRqP56nI0QemZNlAECucdqtmeglQ1A==}
 
   quansync@0.2.11:
     resolution: {integrity: sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==}
@@ -4347,7 +4354,7 @@ snapshots:
       pkg-types: 2.4.0
       std-env: 4.3.0
 
-  '@nuxt/ui@4.13.3(2a8ba6002da1fbc9f06c9f398910de0e)':
+  '@nuxt/ui@4.13.3(f0c025593d434f68571b9545a5240e74)':
     dependencies:
       '@floating-ui/dom': 1.8.1
       '@iconify/vue': 5.0.6(vue@3.5.48(typescript@6.0.3))
@@ -4366,9 +4373,9 @@ snapshots:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/extension-code': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))
-      '@tiptap/extension-collaboration': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)
-      '@tiptap/extension-drag-handle': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))
-      '@tiptap/extension-drag-handle-vue-3': 3.35.3(@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)))(@tiptap/pm@3.35.3)(@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+      '@tiptap/extension-collaboration': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)
+      '@tiptap/extension-drag-handle': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))
+      '@tiptap/extension-drag-handle-vue-3': 3.35.3(@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)))(@tiptap/pm@3.35.3)(@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/extension-horizontal-rule': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/extension-image': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))
@@ -5241,7 +5248,13 @@ snapshots:
 
   '@tanstack/query-core@5.109.0': {}
 
+  '@tanstack/store@0.11.3': {}
+
   '@tanstack/table-core@8.21.3': {}
+
+  '@tanstack/table-core@9.3.8':
+    dependencies:
+      '@tanstack/store': 0.11.3
 
   '@tanstack/virtual-core@3.22.2': {}
 
@@ -5287,32 +5300,32 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
 
-  '@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)':
+  '@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
-      '@tiptap/y-tiptap': 3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+      '@tiptap/y-tiptap': 3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       yjs: 13.6.33
 
   '@tiptap/extension-document@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))':
     dependencies:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
 
-  '@tiptap/extension-drag-handle-vue-3@3.35.3(@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)))(@tiptap/pm@3.35.3)(@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@tiptap/extension-drag-handle-vue-3@3.35.3(@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)))(@tiptap/pm@3.35.3)(@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@tiptap/extension-drag-handle': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))
+      '@tiptap/extension-drag-handle': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))
       '@tiptap/pm': 3.35.3
       '@tiptap/vue-3': 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
 
-  '@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))':
+  '@tiptap/extension-drag-handle@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/extension-collaboration@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(@tiptap/extension-node-range@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))':
     dependencies:
       '@floating-ui/dom': 1.8.1
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
-      '@tiptap/extension-collaboration': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)
+      '@tiptap/extension-collaboration': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)
       '@tiptap/extension-node-range': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
-      '@tiptap/y-tiptap': 3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+      '@tiptap/y-tiptap': 3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
 
   '@tiptap/extension-dropcursor@3.35.3(@tiptap/extensions@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))':
     dependencies:
@@ -5416,7 +5429,7 @@ snapshots:
 
   '@tiptap/pm@3.35.3':
     dependencies:
-      prosemirror-changeset: 2.5.1
+      prosemirror-changeset: 2.5.0
       prosemirror-commands: 1.7.3
       prosemirror-dropcursor: 1.8.4
       prosemirror-gapcursor: 1.4.1
@@ -5427,8 +5440,8 @@ snapshots:
       prosemirror-schema-list: 1.6.1
       prosemirror-state: 1.4.4
       prosemirror-tables: 1.8.5
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
 
   '@tiptap/starter-kit@3.35.3':
     dependencies:
@@ -5473,13 +5486,13 @@ snapshots:
       '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
 
-  '@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.46.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
       lib0: 0.2.121
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
       y-protocols: 1.0.7(yjs@13.6.33)
       yjs: 13.6.33
 
@@ -6718,40 +6731,40 @@ snapshots:
     dependencies:
       parse-ms: 4.0.0
 
-  prosemirror-changeset@2.5.1:
+  prosemirror-changeset@2.5.0:
     dependencies:
-      prosemirror-transform: 1.14.0
+      prosemirror-transform: 1.13.1
 
   prosemirror-commands@1.7.3:
     dependencies:
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
+      prosemirror-transform: 1.13.1
 
   prosemirror-dropcursor@1.8.4:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
 
   prosemirror-gapcursor@1.4.1:
     dependencies:
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-view: 1.46.0
+      prosemirror-view: 1.45.0
 
   prosemirror-history@1.5.3:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
       rope-sequence: 1.3.4
 
   prosemirror-inputrules@1.7.0:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
+      prosemirror-transform: 1.13.1
 
   prosemirror-keymap@1.2.3:
     dependencies:
@@ -6766,31 +6779,31 @@ snapshots:
     dependencies:
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
+      prosemirror-transform: 1.13.1
 
   prosemirror-state@1.4.4:
     dependencies:
       prosemirror-model: 1.26.0
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
 
   prosemirror-tables@1.8.5:
     dependencies:
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
-      prosemirror-view: 1.46.0
+      prosemirror-transform: 1.13.1
+      prosemirror-view: 1.45.0
 
-  prosemirror-transform@1.14.0:
+  prosemirror-transform@1.13.1:
     dependencies:
       prosemirror-model: 1.26.0
 
-  prosemirror-view@1.46.0:
+  prosemirror-view@1.45.0:
     dependencies:
       prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.14.0
+      prosemirror-transform: 1.13.1
 
   quansync@0.2.11: {}
 
